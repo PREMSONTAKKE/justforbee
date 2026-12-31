@@ -1,0 +1,2470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For Bee 🐝</title>
+<meta name="description" content="One last little note before the year ends ♡">
+<meta property="og:title" content="For Bee 🐝">
+<meta property="og:description" content="One last little note before the year ends ♡">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="For Bee 🐝">
+<meta name="twitter:description" content="One last little note before the year ends ♡">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Girlie palette — Bee (approved)
+   Main:   #8FCBA9  soft sage-mint (leaves, panels)
+   Accent: #FF8FA3  coral-rose  ← CLICKABLES ONLY
+   Light:  #FFF3EE  blush cream
+   Dark:   #5C374C  plum-brown text
+   Decor only: lavender #CDB4DB, sunflower gold (flowers in the scene) */
+:root{
+  --main:#8FCBA9;
+  --accent:#FF8FA3;
+  --accent2:#FFB3C1;
+  --lav:#CDB4DB;
+  --light:#FFF3EE;
+  --dark:#5C374C;
+  --paper:#FFFDFB;
+  --ink:#8A6577;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Quicksand",system-ui,sans-serif;
+  color:var(--dark);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(143,203,169,.20), transparent 35%),
+    radial-gradient(circle at 85% 25%, rgba(205,180,219,.28), transparent 42%),
+    radial-gradient(circle at 50% 90%, rgba(255,179,193,.22), transparent 45%),
+    var(--light);
+  overflow-x:hidden;
+}
+h1,h2,h3{font-family:"Caveat","Quicksand",cursive;margin:0;line-height:1.05}
+button,input{font:inherit}
+button{cursor:pointer;border:none;background:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:14px}
+
+/* ---------- clickables only get the accent ---------- */
+.btn{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:var(--dark);
+  border:3px solid var(--dark);
+  border-radius:50px;
+  padding:1rem 1.9rem;
+  font-family:"Quicksand",sans-serif;
+  font-weight:700;
+  font-size:1rem;
+  box-shadow:0 7px 0 var(--main);
+  transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s cubic-bezier(.22,1,.36,1);
+}
+.btn:hover{transform:translateY(3px) rotate(-1deg);box-shadow:0 4px 0 var(--main)}
+.btn:active{transform:translateY(6px);box-shadow:0 1px 0 var(--main)}
+.btn.small{padding:.7rem 1.4rem;font-size:.9rem}
+.btn.ghost{background:var(--paper);box-shadow:0 6px 0 var(--main)}
+
+/* ---------- intro: snowy valley scene (sequenced messages, no skip) ---------- */
+.screen{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;position:relative}
+#intro{
+  overflow:hidden;padding:0;
+  background:linear-gradient(180deg,#FFF6EC 0%,#FFEAF2 34%,#EAF7EE 72%,#DFF2E4 100%);
+  transition:opacity .95s cubic-bezier(.22,1,.36,1),filter .95s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1);
+}
+#intro.gone{opacity:0;filter:blur(7px) saturate(1.3);transform:scale(1.035)}
+#fieldSvg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+#introCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.scene-caption{
+  position:absolute;left:50%;top:26px;transform:translateX(-50%);z-index:4;text-align:center;width:min(92vw,560px);pointer-events:none;
+  font-family:"Caveat",cursive;font-size:clamp(1.5rem,4.5vw,2.1rem);color:var(--dark);opacity:0;transition:opacity .8s ease;
+}
+.scene-caption.show{opacity:1}
+.scene-caption small{display:block;font-family:"Quicksand",sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:.75}
+/* swaying generated flowers */
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4.2s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+/* hero sunflower's message pill, plus its sign */
+#heroQuote{opacity:0;transform:translateY(16px) scale(.92);transform-box:fill-box;transform-origin:34% 100%;transition:opacity .8s ease .5s,transform .8s cubic-bezier(.22,1,.36,1) .5s}
+.quote-inner{opacity:0;transform:scale(.7);transform-box:fill-box;transform-origin:6% 100%;transition:opacity .45s ease,transform .55s cubic-bezier(.22,1.4,.36,1)}
+.quote-inner.show{opacity:1;transform:scale(1)}
+#heroQuote.show{opacity:1;transform:translateY(0) scale(1)}
+/* hero sunflower (centre perch) is hidden until the final message beat, then springs up — see showMagic() */
+#heroSunflowerInner{transition:opacity .8s ease}
+.flower-sway{transform-box:fill-box;transform-origin:50% 100%}
+.flower-sway.css-sway{animation:sway 4.2s ease-in-out infinite alternate}
+.mini-bee-g.flying .wing{animation-duration:.06s !important}
+#heroBee.sitting .wing-l,#heroBee.sitting .wing-r{animation-duration:.95s}
+.burst-spark{
+  position:fixed;z-index:65;pointer-events:none;width:18px;height:18px;
+  background:radial-gradient(circle,#FFFFFF 0%,#FFB3C1 45%,rgba(205,180,219,.75) 78%,transparent 100%);
+  clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);
+  filter:drop-shadow(0 0 8px rgba(255,179,193,.95));
+}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+/* animals */
+.ear-twitch{transform-box:fill-box;transform-origin:50% 100%;animation:twitch 5s ease-in-out infinite}
+@keyframes twitch{0%,88%,100%{transform:rotate(0)}92%{transform:rotate(-9deg)}96%{transform:rotate(5deg)}}
+/* grounded breathing: bodies swell from the feet (origin at the ground) — no floating, no vertical bobbing */
+.bunny-bob{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,.99)}}
+.wing-flutter-l{transform-box:fill-box;transform-origin:100% 50%;animation:flutter 1.6s ease-in-out infinite}
+.wing-flutter-r{transform-box:fill-box;transform-origin:0% 50%;animation:flutter 1.6s ease-in-out infinite}
+@keyframes flutter{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.45)}}
+.butterfly-wander{animation:wander 13s ease-in-out infinite alternate}
+.tail-wag-r{transform-box:fill-box;transform-origin:10% 90%;animation:tailWagR 2.8s ease-in-out infinite}
+@keyframes tailWagR{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(7deg)}}
+.tail-wag-l{transform-box:fill-box;transform-origin:90% 90%;animation:tailWagL 1.15s ease-in-out infinite}
+@keyframes tailWagL{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-9deg)}}
+.nose-wiggle{transform-box:fill-box;transform-origin:50% 50%;animation:noseWiggle 1.5s ease-in-out infinite}
+@keyframes noseWiggle{0%,100%{transform:scale(1,1)}50%{transform:scale(1.18,.88)}}
+.ear-flop{transform-box:fill-box;transform-origin:50% 94%;animation:earFlop 3.6s ease-in-out infinite}
+@keyframes earFlop{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+@keyframes wander{from{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(46px,-30px) rotate(8deg)}to{transform:translate(-30px,-12px) rotate(-3deg)}}
+/* small visiting bees (JS-driven along paths) */
+.mini-bee-g{pointer-events:none}
+.mini-bee-g .wing{transform-box:fill-box;animation:beeWing .16s ease-in-out infinite alternate}
+@keyframes beeWing{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
+/* hero bee perched on the hero sunflower (inside the SVG scene, so she always sits exactly on the flower) */
+#heroBee{cursor:pointer}
+#heroBee:focus-visible{outline:none}
+#heroFly{transform-box:fill-box;transform-origin:50% 50%;will-change:transform}
+.bee-bob-wrap{transform-box:fill-box;transform-origin:50% 50%}
+#heroBee .bee-inner{will-change:transform;transform-box:fill-box;transform-origin:50% 50%}
+#heroFlip{transform-box:fill-box;transform-origin:50% 50%;will-change:transform}
+#heroBee.sitting .bee-bob-wrap{animation:beeBob 2.4s ease-in-out infinite}
+@keyframes beeBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+#heroBee .wing-l{transform-box:fill-box;transform-origin:85% 90%;animation:beeWing .18s ease-in-out infinite alternate}
+#heroBee .wing-r{transform-box:fill-box;transform-origin:15% 90%;animation:beeWing .18s ease-in-out infinite alternate}
+#heroBee .antenna{transform-box:fill-box;transform-origin:50% 100%;animation:antennaWiggle 2.8s ease-in-out infinite}
+@keyframes antennaWiggle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+#heroEyes{transition:transform .25s ease}
+#heroMouth{transition:all .2s ease}
+.sigh-heart{position:absolute;z-index:6;font-size:22px;pointer-events:none;color:var(--lav);text-shadow:0 0 6px rgba(255,255,255,.9)}
+/* the bee's speech box ("pet me pleaseeee") — same box style as the flowers, clickable */
+#beeSay{cursor:pointer}
+#beeSayInner{opacity:0;transform:scale(.7);transform-box:fill-box;transform-origin:92% 4%;transition:opacity .45s ease,transform .55s cubic-bezier(.22,1.4,.36,1);pointer-events:none}
+#beeSayInner.show{opacity:1;transform:scale(1);pointer-events:auto}
+#beeSayInner.show rect{animation:beeSayGlow 1.8s ease-in-out infinite}
+@keyframes beeSayGlow{0%,100%{stroke:#A86B87}50%{stroke:#FF8FA3}}
+/* the kiss mark left on the "glass" */
+#lipPrint{
+  position:fixed;left:50%;top:44%;width:120px;z-index:80;pointer-events:none;
+  transform:translate(-50%,-50%) rotate(-8deg) scale(.4);opacity:0;
+}
+#lipPrint.show{animation:lipIn 1.5s ease forwards}
+#goodGirl{
+  position:fixed;left:50%;top:24%;z-index:85;pointer-events:none;opacity:0;
+  transform:translate(-50%,-50%) scale(.6) rotate(-4deg);
+  font-family:"Caveat",cursive;font-weight:700;font-size:clamp(2.4rem,9vw,5.2rem);line-height:1;
+  color:var(--dark);text-shadow:0 3px 0 #FFFFFF,0 0 26px rgba(255,214,107,.85);
+  white-space:nowrap;
+}
+#goodGirl.show{animation:goodGirlPop 2s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes goodGirlPop{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-4deg)}
+  16%{opacity:1;transform:translate(-50%,-52%) scale(1.1) rotate(1deg)}
+  28%{transform:translate(-50%,-54%) scale(1) rotate(-1deg)}
+  78%{opacity:1;transform:translate(-50%,-56%) scale(1.01) rotate(0deg)}
+  100%{opacity:0;transform:translate(-50%,-62%) scale(1.02) rotate(0deg)}
+}
+@keyframes lipIn{0%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(.4)}25%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1.15)}45%{transform:translate(-50%,-50%) rotate(-8deg) scale(1)}75%{opacity:.85}100%{opacity:0;transform:translate(-50%,-54%) rotate(-8deg) scale(1.05)}}
+.trail-spark{
+  position:fixed;z-index:79;pointer-events:none;width:16px;height:16px;
+  background:radial-gradient(circle,#FFFFFF 0%,#FFD66B 45%,rgba(255,143,163,.7) 78%,transparent 100%);
+  clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);
+  filter:drop-shadow(0 0 7px rgba(255,214,107,.95));
+}
+#petalWipe{
+  position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255,227,238,.95), rgba(205,180,219,.65) 45%, rgba(255,243,238,0) 78%);
+}
+#petalWipe.go{animation:wipe 1.1s ease forwards}
+@keyframes wipe{0%{opacity:0;transform:scale(.6)}35%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(1.25)}}
+/* gate keeps the same field behind it (continuity) */
+#gateBg{position:absolute;inset:0;overflow:hidden;z-index:0;opacity:.55;filter:blur(2px) saturate(1.08)}
+#gateBg svg{width:100%;height:100%;display:block}
+#gate .gate-card{position:relative;z-index:2}
+.gate-badge{
+  position:absolute;top:-34px;right:-18px;font-size:2rem;z-index:3;
+  animation:beeBob 2.4s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(92,55,76,.25));
+}
+
+/* ---------- gate ---------- */
+#gate{display:none;opacity:0;transform:scale(.985);filter:blur(3px);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1),filter .75s cubic-bezier(.22,1,.36,1)}
+#gate.show{opacity:1;transform:none;filter:none}
+#gate.leaving{opacity:0;transform:scale(.96) translateY(10px);filter:blur(5px)}
+#gate .gate-card>*:not(.gate-badge){opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1)}
+#gate.show .gate-card>*:not(.gate-badge){opacity:1;transform:none}
+#gate.show .gate-card>*:nth-child(2){transition-delay:.05s}
+#gate.show .gate-card>*:nth-child(3){transition-delay:.13s}
+#gate.show .gate-card>*:nth-child(4){transition-delay:.21s}
+#gate.show .gate-card>*:nth-child(5){transition-delay:.29s}
+#gate.show .gate-card>*:nth-child(6){transition-delay:.37s}
+#gate.show .gate-card>*:nth-child(7){transition-delay:.45s}
+.gate-card{
+  background:var(--paper);
+  border:3px solid var(--dark);
+  border-radius:36px;
+  box-shadow:12px 14px 0 var(--main);
+  padding:clamp(30px,8vw,56px);
+  text-align:center;
+  max-width:520px;
+  width:100%;
+  animation:pop .5s cubic-bezier(.2,1.6,.4,1)
+}
+@keyframes pop{from{transform:scale(.86) rotate(-1.5deg);opacity:0}to{transform:none;opacity:1}}
+.gate-card .bee-emoji{font-size:3rem;margin-bottom:10px;display:block}
+.gate-card h1{
+  font-family:"Caveat",cursive;
+  font-size:clamp(3.4rem,12vw,5.6rem);
+  color:var(--main);
+  text-shadow:2px 2px 0 var(--light)
+}
+.gate-sub{font-size:1.3rem;font-weight:700;color:var(--ink);margin:8px 0 24px}
+.gate-form{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#nameInput{
+  flex:1 1 240px;
+  border:3px solid var(--dark);
+  border-radius:50px;
+  padding:1rem 1.4rem;
+  font-weight:700;
+  font-size:1.05rem;
+  text-align:center;
+  background:var(--light);
+  color:var(--dark);
+}
+#nameInput{transition:border-color .3s ease,background .3s ease,box-shadow .3s ease}
+#nameInput:focus{background:#FFFFFF;box-shadow:0 0 0 4px rgba(143,203,169,.35)}
+#nameInput::placeholder{color:rgba(92,55,76,.45)}
+.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px) rotate(-2deg)}75%{transform:translateX(10px) rotate(2deg)}}
+.hint{min-height:1.5em;margin-top:18px;font-weight:700;color:var(--main);font-size:1rem}
+.tries{font-size:.95rem;font-weight:700;opacity:.8}
+
+/* transition bee */
+#flyBee{position:fixed;left:-90px;top:38%;font-size:56px;z-index:50;pointer-events:none;display:none}
+#flyBee.fly{display:block;animation:fly 1.7s cubic-bezier(.25,1,.4,1) forwards}
+@keyframes fly{to{transform:translate(calc(100vw + 140px),-20vh) rotate(12deg)}}
+
+/* ---------- main page ---------- */
+#love{display:none;opacity:0;transform:translateY(20px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)}
+#love.show{opacity:1;transform:none}
+.topbar{
+  position:sticky;top:14px;z-index:20;margin:12px auto 0;max-width:960px;width:calc(100% - 24px);
+  background:var(--paper);border:3px solid var(--dark);border-radius:50px;
+  display:flex;align-items:center;gap:10px;padding:8px 14px 8px 22px;
+  box-shadow:0 7px 0 var(--main)
+}
+.topbar .brand{font-family:"Caveat",cursive;font-weight:700;font-size:1.5rem;margin-right:auto;color:var(--main)}
+.music-btn{flex:none}
+
+.hero{text-align:center;padding:clamp(60px,10vw,120px) 20px 50px;max-width:900px;margin:0 auto}
+.hero .kicker{font-family:"Caveat",cursive;font-size:clamp(1.9rem,6vw,2.6rem);color:var(--main)}
+.hero h1{font-size:clamp(2.4rem,8vw,4.2rem);margin:8px 0 14px}
+.hero h1 span{background:var(--main);color:var(--dark);border-radius:16px;padding:0 .35em;box-shadow:2px 2px 0 var(--dark)}
+.typewriter{font-size:clamp(1.05rem,3vw,1.35rem);font-weight:700;color:var(--ink);min-height:2em;max-width:600px;margin:0 auto}
+.scroll-cue{margin-top:24px;display:inline-block;font-weight:700;color:var(--main);animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+section.block{max-width:960px;margin:28px auto;padding:0 20px}
+.panel{
+  background:var(--paper);
+  border:3px solid var(--dark);
+  border-radius:32px;
+  box-shadow:9px 11px 0 var(--main);
+  padding:clamp(26px,6vw,48px);
+}
+.block h2{font-size:clamp(1.8rem,5vw,2.6rem);text-align:center;color:var(--main)}
+.block .sub{text-align:center;font-weight:700;color:var(--ink);margin:10px auto 26px;max-width:580px}
+.block p.body{font-size:1.1rem;line-height:1.7;color:var(--ink);font-weight:600}
+
+/* poem */
+.poem{font-family:"Caveat",cursive;font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.6;text-align:center;color:var(--ink)}
+.poem span{display:block;margin:6px 0}
+
+/* honey drops — clickable, flip on tap */
+.drops{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.drop{
+  width:110px;height:110px;
+  border-radius:52% 48% 55% 45% / 60% 58% 42% 40%;
+  transform:rotate(6deg);
+  background:linear-gradient(135deg,#FDEBD3,var(--accent));
+  border:3px solid var(--dark);
+  display:grid;place-items:center;
+  box-shadow:0 7px 0 var(--main);
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s cubic-bezier(.22,1,.36,1),background .35s ease;
+  font-family:"Quicksand",sans-serif;
+  font-weight:700;
+  font-size:1.5rem;
+}
+.drop:not(.revealed):hover{transform:rotate(6deg) scale(1.06);box-shadow:0 4px 0 var(--main)}
+.drop:not(.revealed):active{transform:rotate(6deg) scale(.94);box-shadow:0 1px 0 var(--main)}
+.drop.revealed{background:var(--accent);transform:rotate(-6deg);pointer-events:none}
+.reason-box{
+  margin:26px auto 0;max-width:600px;min-height:110px;
+  background:var(--light);border:3px dashed var(--main);border-radius:26px;
+  padding:22px 26px;font-family:"Caveat",cursive;font-size:1.25rem;font-weight:700;
+  text-align:center;color:var(--dark);display:grid;place-items:center
+}
+
+/* flip cards — inside jokes, clickable */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.flip{
+  border:3px solid var(--dark);
+  border-radius:26px;
+  background:var(--paper);
+  padding:20px;
+  min-height:160px;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
+  box-shadow:5px 6px 0 var(--main);
+  transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s cubic-bezier(.22,1,.36,1);
+  text-align:left;
+  position:relative;
+}
+.flip:hover{transform:translateY(-5px) rotate(-1.5deg)}
+.flip:active{transform:scale(.98)}
+.flip .tag{
+  display:inline-block;background:var(--accent);color:var(--dark);
+  border:2px solid var(--dark);border-radius:999px;padding:3px 14px;
+  font-weight:700;font-size:.85rem;margin-bottom:14px
+}
+.flip p.front{font-weight:700;line-height:1.5;font-size:1rem;margin:0;display:block}
+.flip .back{display:block;opacity:0;max-height:0;overflow:hidden;transform:translateY(10px);font-weight:600;line-height:1.5;font-size:1rem;color:var(--ink);transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1),max-height .45s ease}
+.flip.open .front{display:none}
+.flip.open .back{opacity:1;max-height:170px;transform:none}
+
+/* photo section */
+.photo-section{text-align:center}
+.photo-frame{
+  width:100%;aspect-ratio:4/5;border:3px solid var(--dark);border-radius:28px;
+  background:linear-gradient(135deg,#FFE3EE,#E9F5EC);display:flex;align-items:center;justify-content:center;
+  font-family:"Caveat",cursive;font-size:1.3rem;color:var(--main);font-weight:700;margin:0 auto 18px;
+  box-shadow:6px 8px 0 var(--main);position:relative;overflow:hidden
+}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.photo-frame:hover img{transform:scale(1.035)}
+.photo-caption{font-family:"Caveat",cursive;font-size:1.1rem;color:var(--ink)}
+
+/* hug jar */
+.jar-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center}
+.jar-count{font-family:"Quicksand",sans-serif;font-size:1.5rem;font-weight:700}
+.jar-hearts{font-size:1.7rem;text-align:center;min-height:1.4em;margin-top:16px;word-break:break-all}
+
+/* finale */
+.finale{text-align:center}
+.finale .q{font-family:"Caveat",cursive;font-size:clamp(2.2rem,7vw,3.2rem);color:var(--main);margin:8px 0 6px}
+.finale .body{font-size:1.15rem;color:var(--ink);font-weight:600;max-width:560px;margin:0 auto 24px}
+.finale .choices{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+#celebrate{display:none}
+#celebrate p{font-size:1.2rem;font-weight:700;color:var(--dark)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-36px;font-style:normal;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+footer{text-align:center;padding:36px 20px 52px;font-weight:700;color:var(--ink);opacity:.9}
+
+/* valley scenery + wind-blown grass + nature toggle */
+.cloud-drift{animation:cloudDrift 28s ease-in-out infinite alternate}
+@keyframes cloudDrift{from{transform:translateX(-26px)}to{transform:translateX(34px)}}
+/* (river removed — ground is snowy now; .water-spark is reused for snow glints) */
+.water-spark{animation:twinkle 2.6s ease-in-out infinite}
+.grass-tuft{transform-box:fill-box;transform-origin:50% 100%}
+
+
+@media (max-width:640px){
+  .panel{padding:22px 18px}
+  .gate-card{padding:26px 20px}
+  .topbar{width:calc(100% - 16px)}
+  .drop{width:92px;height:92px;font-size:1.3rem}
+  .finale .choices{flex-direction:column;align-items:center}
+  .finale .choices .btn{width:260px}
+  .gate-form{flex-direction:column;align-items:stretch}
+  .gate-form .btn{width:100%}
+  #goodGirl{font-size:clamp(1.9rem,9.5vw,3.4rem)}
+  .hero{padding-top:44px}
+}
+@media (max-width:360px){
+  .gate-card{padding:22px 14px;border-radius:28px}
+  .gate-card h1{font-size:3rem}
+  .topbar .brand{font-size:1.15rem}
+  section.block{padding:0 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+  #goodGirl.show{animation-duration:2s !important}
+}
+
+/* ---------- Warm Parchment Scrapbook (Questions -> Paper Plane -> Sealed Letter) ---------- */
+#scrapbook{
+  display:none;position:fixed;inset:0;z-index:30;overflow-y:auto;overflow-x:hidden;
+  min-height:100svh;padding:28px 18px 54px;
+  background:
+    radial-gradient(circle at 18% 14%, rgba(255,226,158,.42), transparent 46%),
+    radial-gradient(circle at 86% 22%, rgba(255,199,212,.26), transparent 42%),
+    radial-gradient(circle at 50% 88%, rgba(235,214,186,.35), transparent 50%),
+    linear-gradient(155deg,#FFF9F0 0%,#F9EDDC 52%,#F3E4E9 100%);
+  opacity:0;transform:scale(1.015);filter:blur(4px);
+  transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1),filter .75s cubic-bezier(.22,1,.36,1);
+}
+#scrapbook.show{display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:1;transform:none;filter:none}
+#scrapbook::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.35'/%3E%3C/svg%3E");
+}
+.scrap-corner{position:fixed;pointer-events:none;z-index:1;opacity:.62;font-size:clamp(1.7rem,4vw,2.6rem);filter:drop-shadow(0 4px 6px rgba(92,55,76,.12))}
+.scrap-tl{top:14px;left:16px;transform:rotate(-16deg)}
+.scrap-tr{top:14px;right:18px;transform:rotate(14deg)}
+.scrap-bl{bottom:16px;left:18px;transform:rotate(12deg)}
+.scrap-br{bottom:16px;right:16px;transform:rotate(-14deg)}
+.ambient-motes{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.ambient-motes i{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,244,210,.95),rgba(255,193,208,.45) 60%,transparent);
+  animation:moteFloat linear infinite;
+}
+@keyframes moteFloat{
+  0%{transform:translateY(0) translateX(0) scale(.8);opacity:0}
+  20%{opacity:.75}
+  80%{opacity:.55}
+  100%{transform:translateY(-110vh) translateX(28px) scale(1.15);opacity:0}
+}
+
+/* question card deck */
+#qStage{position:relative;z-index:4;width:min(92vw,540px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1),filter .55s ease}
+#qStage.hidden{opacity:0;transform:scale(.92) translateY(18px);filter:blur(5px);pointer-events:none;display:none}
+.q-card{
+  position:relative;
+  background:#FFFDF7;
+  border:3px solid var(--dark);
+  border-radius:30px;
+  padding:clamp(28px,6vw,44px) clamp(22px,5vw,38px);
+  box-shadow:10px 12px 0 #DFC4A8, 0 22px 45px rgba(92,55,76,.10);
+  text-align:center;
+  transition:opacity .42s ease,transform .42s cubic-bezier(.22,1,.36,1);
+}
+.q-card::before,.q-card::after{
+  content:"";position:absolute;width:72px;height:20px;border-radius:4px;opacity:.7;
+  background:linear-gradient(90deg,rgba(255,179,193,.72),rgba(205,180,219,.62));
+  box-shadow:0 2px 4px rgba(92,55,76,.10);
+}
+.q-card::before{top:-10px;left:28px;transform:rotate(-8deg)}
+.q-card::after{top:-10px;right:28px;transform:rotate(7deg);background:linear-gradient(90deg,rgba(143,203,169,.68),rgba(255,222,148,.68))}
+.q-card.swap-out{opacity:0;transform:translateX(-28px) rotate(-1.5deg)}
+.q-card.swap-in{opacity:0;transform:translateX(28px) rotate(1.5deg)}
+.q-progress{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:18px}
+.q-dot{width:10px;height:10px;border-radius:50%;background:#E6D4C2;border:2px solid var(--dark);transition:transform .3s ease,background .3s ease}
+.q-dot.done{background:var(--main)}
+.q-dot.active{background:var(--accent);transform:scale(1.35)}
+.q-count{font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-left:6px}
+.q-text{font-family:"Caveat",cursive;font-size:clamp(2rem,6vw,2.75rem);line-height:1.18;color:var(--dark);margin:6px 0 28px}
+.q-options{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;min-height:58px;align-items:center}
+.q-btn{
+  position:relative;
+  border:3px solid var(--dark);border-radius:50px;padding:.85rem 1.7rem;
+  font-family:"Quicksand",sans-serif;font-weight:700;font-size:1rem;color:var(--dark);
+  box-shadow:0 6px 0 #DFC4A8;
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,background .25s ease,opacity .22s ease;
+}
+.q-btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 6px 0 var(--main)}
+.q-btn.alt{background:#FFF8EE}
+.q-btn:hover{transform:translateY(2px) rotate(-1deg);box-shadow:0 4px 0 #DFC4A8}
+.q-btn.primary:hover{box-shadow:0 4px 0 var(--main)}
+.q-btn:active{transform:translateY(5px)}
+.q-btn.runaway{z-index:55;touch-action:none;will-change:left,top,transform}
+.q-btn.respawning{opacity:0;transform:scale(.6)}
+
+/* inline popup anchored near the clicked option */
+.near-popup{
+  position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%) scale(.88);
+  background:#FFFDFB;border:2.5px solid var(--dark);border-radius:20px;
+  padding:10px 16px;font-weight:700;font-size:.92rem;color:var(--dark);
+  box-shadow:0 6px 0 #DFC4A8;min-width:190px;max-width:min(82vw,280px);white-space:normal;text-align:center;
+  opacity:0;pointer-events:none;z-index:20;
+  transition:opacity .28s ease,transform .32s cubic-bezier(.22,1.4,.36,1);
+}
+.near-popup.show{opacity:1;transform:translateX(-50%) scale(1);pointer-events:auto}
+.near-popup .np-actions{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.near-popup .np-btn{
+  border:2px solid var(--dark);border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:700;
+  background:var(--light);color:var(--dark);
+}
+.near-popup .np-btn.yes{background:var(--accent2)}
+
+/* 3-second full-screen reaction popup + floating emojis */
+#reactionOverlay{
+  position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;
+  pointer-events:none;background:rgba(255,248,238,.28);backdrop-filter:blur(2px);
+}
+#reactionOverlay.show{display:flex}
+.reaction-card{
+  background:#FFFDFB;border:3px solid var(--dark);border-radius:30px;padding:24px 32px;
+  box-shadow:8px 10px 0 #DFC4A8;text-align:center;max-width:min(88vw,400px);
+  animation:pop .42s cubic-bezier(.2,1.5,.4,1);
+}
+.reaction-emoji{font-size:clamp(3.2rem,11vw,4.6rem);line-height:1.1;display:block;margin-bottom:8px;animation:emojiBounce 1s ease-in-out infinite alternate}
+@keyframes emojiBounce{from{transform:scale(1) rotate(-5deg)}to{transform:scale(1.12) rotate(5deg)}}
+.reaction-msg{font-family:"Caveat",cursive;font-size:clamp(1.7rem,5.5vw,2.2rem);font-weight:700;color:var(--dark);margin:0}
+.float-emoji{position:fixed;z-index:88;pointer-events:none;font-size:1.9rem;animation:floatUpEmoji 2.4s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes floatUpEmoji{
+  0%{opacity:0;transform:translateY(20px) scale(.5) rotate(0deg)}
+  18%{opacity:1}
+  100%{opacity:0;transform:translateY(-48vh) scale(1.25) rotate(22deg)}
+}
+
+/* paper plane delivery */
+#paperPlane{
+  position:fixed;z-index:92;width:88px;height:88px;pointer-events:none;opacity:0;
+  left:50%;top:50%;transform:translate(-50%,-50%) scale(.5);
+  filter:drop-shadow(0 10px 14px rgba(92,55,76,.18));
+}
+
+/* sealed envelope & unfolding letter */
+#letterStage{
+  display:none;position:relative;z-index:5;width:min(92vw,640px);
+  flex-direction:column;align-items:center;justify-content:center;
+}
+#letterStage.show{display:flex;animation:pop .7s cubic-bezier(.22,1,.36,1)}
+.env-hint{font-family:"Caveat",cursive;font-size:clamp(1.5rem,4.5vw,2rem);color:var(--ink);margin:0 0 18px;text-align:center;animation:bob 2.2s ease-in-out infinite}
+.envelope-wrap{
+  position:relative;width:min(86vw,340px);height:220px;cursor:pointer;
+  perspective:900px;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .6s ease;
+}
+.envelope-wrap:hover{transform:translateY(-6px) rotate(-1deg)}
+.envelope-wrap.opening{pointer-events:none}
+.env-back{
+  position:absolute;inset:0;background:#F6E5CE;border:3px solid var(--dark);border-radius:18px;
+  box-shadow:10px 14px 0 #DFC4A8, 0 24px 48px rgba(92,55,76,.15);
+}
+.env-paper-peek{
+  position:absolute;left:16px;right:16px;top:16px;bottom:18px;border-radius:10px;
+  background:repeating-linear-gradient(180deg,#FFFDF7 0px,#FFFDF7 24px,#EFE3D3 25px);
+  border:2px solid #D9C3AC;
+  transition:transform .9s cubic-bezier(.22,1,.36,1) .28s;
+}
+.envelope-wrap.opened .env-paper-peek{transform:translateY(-108px) scale(1.03)}
+.env-front{
+  position:absolute;inset:0;border-radius:18px;overflow:hidden;pointer-events:none;
+}
+.env-front::before{
+  content:"";position:absolute;inset:0;background:#FBF0DF;
+  clip-path:polygon(0 0,50% 56%,0 100%);border-left:3px solid var(--dark);
+}
+.env-front::after{
+  content:"";position:absolute;inset:0;background:#F2DEC4;
+  clip-path:polygon(100% 0,50% 56%,100% 100%);
+}
+.env-bottom{
+  position:absolute;inset:0;background:#F9E8D2;border-radius:18px;
+  clip-path:polygon(0 100%,50% 50%,100% 100%);border-bottom:3px solid var(--dark);
+}
+.env-flap{
+  position:absolute;left:0;right:0;top:0;height:58%;
+  background:#EED5B7;border:3px solid var(--dark);border-bottom:none;border-radius:18px 18px 0 0;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:50% 0%;
+  transition:transform .65s cubic-bezier(.35,.05,.2,1);
+  z-index:4;
+}
+.envelope-wrap.opened .env-flap{transform:rotateX(175deg);z-index:0}
+.wax-seal{
+  position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:6;
+  width:56px;height:56px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#FFB3C1,#FF6F8A 68%,#C94C6A);
+  border:3px solid var(--dark);display:grid;place-items:center;font-size:1.5rem;
+  box-shadow:0 5px 12px rgba(92,55,76,.28);
+  transition:transform .4s ease,opacity .35s ease;
+}
+.envelope-wrap.opened .wax-seal{transform:translate(-50%,-50%) scale(1.4);opacity:0}
+
+/* letter password modal */
+#letterPwWrap{
+  display:none;margin-top:22px;width:min(90vw,390px);
+  background:#FFFDF7;border:3px solid var(--dark);border-radius:26px;padding:22px;
+  box-shadow:8px 10px 0 #DFC4A8;text-align:center;
+}
+#letterPwWrap.show{display:block;animation:pop .42s cubic-bezier(.22,1.3,.36,1)}
+#letterPwWrap h3{font-family:"Caveat",cursive;font-size:1.95rem;color:var(--dark);margin-bottom:6px}
+#letterPwWrap p{margin:0 0 14px;font-size:.92rem;font-weight:600;color:var(--ink)}
+.pw-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#letterPwInput{
+  flex:1 1 170px;border:3px solid var(--dark);border-radius:50px;padding:.75rem 1.1rem;
+  background:var(--light);font-weight:700;text-align:center;color:var(--dark);
+}
+#letterPwHint{min-height:1.3em;margin:10px 0 0;font-size:.88rem;font-weight:700;color:#C94C6A}
+
+/* unfolded letter paper */
+#letterPaper{
+  display:none;position:relative;width:min(94vw,640px);margin:14px auto 0;
+  background:
+    linear-gradient(90deg,transparent 0px,transparent 42px,rgba(255,143,163,.35) 42px,rgba(255,143,163,.35) 44px,transparent 44px),
+    repeating-linear-gradient(180deg,#FFFDF7 0px,#FFFDF7 31px,#ECE0CF 32px);
+  border:3px solid var(--dark);border-radius:22px;
+  padding:clamp(30px,6vw,48px) clamp(24px,6vw,54px) clamp(32px,6vw,52px) clamp(48px,8vw,68px);
+  box-shadow:12px 14px 0 #DFC4A8, 0 26px 52px rgba(92,55,76,.14);
+}
+#letterPaper.show{display:block;animation:letterUnfold .9s cubic-bezier(.22,1,.36,1)}
+@keyframes letterUnfold{
+  0%{opacity:0;transform:translateY(48px) scale(.92)}
+  100%{opacity:1;transform:none}
+}
+.letter-bar{position:absolute;left:18px;top:36px;bottom:36px;width:5px;border-radius:99px;background:#EFE1CF;overflow:hidden}
+.letter-bar span{display:block;width:100%;height:0%;background:linear-gradient(180deg,var(--accent),var(--main));transition:height .6s ease}
+#letterPaper h2{font-family:"Caveat",cursive;font-size:clamp(2.2rem,6vw,3rem);color:var(--dark);margin-bottom:18px}
+.letter-p{
+  font-family:"Quicksand",sans-serif;font-weight:600;font-size:1.05rem;line-height:1.85;
+  color:var(--dark);margin:0 0 18px;
+  opacity:0;transform:translateY(14px);
+  transition:opacity .75s ease,transform .75s cubic-bezier(.22,1,.36,1);
+}
+.letter-p.in{opacity:1;transform:none}
+.letter-sign{font-family:"Caveat",cursive;font-size:1.9rem;color:#A85772;margin-top:20px;text-align:right;opacity:0;transition:opacity .9s ease}
+.letter-sign.in{opacity:1}
+.nye-stamp{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:"Quicksand",sans-serif;font-weight:700;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;
+  color:#A85772;background:rgba(255,253,247,.9);border:2px dashed #D8A4B3;border-radius:999px;
+  padding:5px 14px;margin:0 0 10px;transform:rotate(-2deg);
+  box-shadow:0 3px 0 rgba(223,196,168,.55);
+}
+.letter-stamp{
+  position:absolute;top:18px;right:20px;
+  font-family:"Quicksand",sans-serif;font-weight:700;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
+  color:#A85772;border:2px solid #D8A4B3;border-radius:10px;padding:4px 10px;
+  transform:rotate(5deg);opacity:.85;background:#FFFDF7;
+}
+.q-btn.sure-pulse{animation:sureInvite .9s ease-in-out 2}
+@keyframes sureInvite{
+  0%,100%{transform:scale(1);box-shadow:0 6px 0 var(--main)}
+  50%{transform:scale(1.07) rotate(-1deg);box-shadow:0 6px 0 var(--main),0 0 0 8px rgba(255,143,163,.26)}
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO: snowy valley. Timeline: 7 flower messages pop every 4s from 4s and stay (last at 28s) → hero sunflower + main message at 30.5s → bee roaming flight 33-37s → lands facing away, turns at ~38.4s saying pet me pleaseeee. No skip. -->
+<div class="screen" id="intro" aria-label="A snowy flower field with mountains and bees. Watch for the bee on the big sunflower, then click to pet it.">
+  <svg id="fieldSvg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="heroBeeGrad" cx=".42" cy=".34" r=".85">
+        <stop offset="0" stop-color="#FFF3C4"/><stop offset=".55" stop-color="#FFD98A"/><stop offset="1" stop-color="#F7B955"/>
+      </radialGradient>
+      <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCEBF5"/>
+      </linearGradient>
+      <marker id="flowerArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="#C4708F"/>
+      </marker>
+      <filter id="beeTexture" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02 0.03" numOctaves="2" seed="4" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+
+      <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="6" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+            <!-- texture: fine paper grain overlay -->
+      <filter id="paperGrain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="11" stitchTiles="stitch" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.36  0 0 0 0 0.20  0 0 0 0 0.30  0 0 0 0.7 0"/>
+      </filter>
+      <radialGradient id="vignette" cx=".5" cy=".46" r=".78">
+        <stop offset=".55" stop-color="#5C374C" stop-opacity="0"/>
+        <stop offset="1" stop-color="#5C374C" stop-opacity=".16"/>
+      </radialGradient>
+      <linearGradient id="sunPetalGrad" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#F5A623"/><stop offset=".55" stop-color="#FFC93C"/><stop offset="1" stop-color="#FFE27A"/>
+      </linearGradient>
+      <radialGradient id="sunCenterGrad" cx=".42" cy=".38" r=".75">
+        <stop offset="0" stop-color="#9A6636"/><stop offset=".6" stop-color="#7A4E2D"/><stop offset="1" stop-color="#54331A"/>
+      </radialGradient>
+      <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8FD0A0"/><stop offset="1" stop-color="#4E8A5C"/>
+      </linearGradient>
+      <linearGradient id="stemGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#4E8A5C"/><stop offset=".5" stop-color="#74B985"/><stop offset="1" stop-color="#4E8A5C"/>
+      </linearGradient>
+
+      <linearGradient id="mountFarGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#CDB4DB"/><stop offset="1" stop-color="#A58CC4"/>
+      </linearGradient>
+      <linearGradient id="mountNearGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#9FB4D8"/><stop offset="1" stop-color="#7E97BD"/>
+      </linearGradient>
+    </defs>
+
+    <!-- valley backdrop: sun, clouds, snowy lavender mountains, hills, river -->
+    <g transform="translate(176 108)"><g class="cloud-drift" fill="#FFFFFF" opacity=".85">
+      <ellipse cx="0" cy="0" rx="62" ry="24"/><ellipse cx="-38" cy="8" rx="42" ry="18"/><ellipse cx="42" cy="8" rx="48" ry="19"/>
+    </g></g>
+    <g transform="translate(772 84) scale(.8)"><g class="cloud-drift" style="animation-delay:-9s" fill="#FFFFFF" opacity=".8">
+      <ellipse cx="0" cy="0" rx="62" ry="24"/><ellipse cx="-38" cy="8" rx="42" ry="18"/><ellipse cx="42" cy="8" rx="48" ry="19"/>
+    </g></g>
+    <g id="mountFar">
+      <path d="M0 308 L138 192 L258 268 L382 176 L522 272 L652 186 L792 278 L902 206 L1000 262 V480 H0 Z" fill="url(#mountFarGrad)" opacity=".8"/>
+      <path d="M138 192 L112 224 L136 216 L152 232 L168 218 L184 228 L162 202 Z" fill="#FFFFFF" opacity=".9"/>
+      <path d="M382 176 L354 210 L380 200 L398 218 L414 202 L432 214 L408 186 Z" fill="#FFFFFF" opacity=".9"/>
+      <path d="M652 186 L626 218 L650 208 L668 226 L684 210 L700 220 L676 196 Z" fill="#FFFFFF" opacity=".9"/>
+      <path d="M902 206 L878 236 L902 226 L918 240 L932 226 L944 236 L924 214 Z" fill="#FFFFFF" opacity=".85"/>
+    </g>
+    <g id="mountNear">
+      <path d="M0 368 L118 272 L242 344 L362 258 L502 352 L622 268 L762 348 L882 278 L1000 338 V540 H0 Z" fill="url(#mountNearGrad)" opacity=".9"/>
+      <path d="M362 258 L334 294 L362 282 L380 302 L398 284 L416 296 L390 268 Z" fill="#FFFFFF"/>
+      <path d="M622 268 L596 300 L622 290 L640 308 L656 292 L672 302 L646 278 Z" fill="#FFFFFF" opacity=".95"/>
+      <path d="M118 272 L96 300 L120 292 L134 306 L146 292 L158 300 L136 280 Z" fill="#FFFFFF" opacity=".9"/>
+    </g>
+    <path d="M0 470 Q 250 400 520 458 T 1000 452 V700 H0 Z" fill="#DCE9F2" opacity=".85"/>
+    <path d="M0 540 Q 300 478 600 528 T 1000 520 V700 H0 Z" fill="url(#snowGrad)" opacity=".95"/>
+    <!-- river: out of the mountain gap, S-curving around the lily's knoll to the foreground -->
+    <g id="snowGround">
+      <ellipse cx="500" cy="646" rx="330" ry="52" fill="#EAF4FA" opacity=".55"/>
+      <ellipse cx="210" cy="612" rx="190" ry="40" fill="#DCEBF5" opacity=".7"/>
+      <ellipse cx="800" cy="620" rx="200" ry="42" fill="#DCEBF5" opacity=".7"/>
+      <ellipse cx="500" cy="700" rx="560" ry="60" fill="#FFFFFF" opacity=".5"/>
+      <g fill="#FFFFFF">
+        <ellipse class="water-spark" cx="300" cy="640" rx="16" ry="4.4"/>
+        <ellipse class="water-spark" style="animation-delay:-.9s" cx="640" cy="668" rx="20" ry="5"/>
+        <ellipse class="water-spark" style="animation-delay:-1.7s" cx="470" cy="692" rx="24" ry="5.6"/>
+        <ellipse class="water-spark" style="animation-delay:-2.2s" cx="150" cy="676" rx="18" ry="4.8"/>
+        <ellipse class="water-spark" style="animation-delay:-.5s" cx="830" cy="690" rx="22" ry="5.2"/>
+      </g>
+      <g fill="#B9CFE0" opacity=".75">
+        <circle cx="360" cy="655" r="4"/><circle cx="590" cy="648" r="3.4"/><circle cx="700" cy="672" r="4.4"/><circle cx="260" cy="682" r="3.6"/>
+      </g>
+    </g>
+    <!-- painterly grain over the landscape (vignette overlay goes last, at the end of the scene) -->
+    <rect x="0" y="0" width="1000" height="700" filter="url(#paperGrain)" opacity=".05" pointer-events="none"/>
+
+    <!-- generated fields -->
+    <g id="fieldBack"></g>
+    <g id="fieldMid"></g>
+
+    <!-- snowy knoll the hero sunflower grows from -->
+    <g id="lilyKnoll">
+      <ellipse cx="500" cy="668" rx="205" ry="60" fill="url(#snowGrad)" stroke="#B9CFE0" stroke-width="3"/>
+      <ellipse cx="500" cy="650" rx="150" ry="42" fill="#FFFFFF" opacity=".85"/>
+      <g fill="#FFDDE8"><circle cx="410" cy="652" r="5"/><circle cx="438" cy="668" r="4"/><circle cx="575" cy="658" r="5"/><circle cx="600" cy="672" r="4"/></g>
+      <g fill="#CDB4DB"><circle cx="455" cy="660" r="4"/><circle cx="548" cy="666" r="4"/><circle cx="505" cy="676" r="4"/></g>
+    </g>
+
+  <!-- hero bee lives inside the SVG scene (perched exactly on the lily at any aspect ratio):
+       outer g positions her, #heroFly flies her in (WAAPI), .bee-bob-wrap idles, .bee-inner squashes (GSAP) -->
+  <g id="fieldFront"></g>
+  <g id="miniBees"></g>
+  <rect x="0" y="0" width="1000" height="700" fill="url(#vignette)" pointer-events="none"/>
+  <g id="heroSunflowerLayer"></g>
+  <g id="heroBee" transform="translate(500 362) scale(.36)" opacity="0" role="button" tabindex="0" focusable="true" aria-label="Bee sitting on a big sunflower. Activate to pet the bee.">
+    <g id="heroFly"><g class="bee-bob-wrap"><g class="bee-inner" filter="url(#beeTexture)">
+      <g id="heroFlip"><g id="beeBack">
+      <g class="wing-l">
+        <ellipse cx="52" cy="52" rx="44" ry="24" fill="rgba(255,255,255,.55)" stroke="#A86B87" stroke-width="2.4" transform="rotate(-24 52 52)"/>
+        <path d="M64 58 L28 38 M68 66 L36 58" stroke="#A86B87" stroke-width="1.8" opacity=".55" stroke-linecap="round"/>
+      </g>
+      <g class="wing-r">
+        <ellipse cx="146" cy="50" rx="42" ry="23" fill="rgba(255,255,255,.55)" stroke="#A86B87" stroke-width="2.4" transform="rotate(22 146 50)"/>
+        <path d="M136 56 L170 36 M132 64 L162 56" stroke="#A86B87" stroke-width="1.8" opacity=".55" stroke-linecap="round"/>
+      </g>
+      <ellipse cx="110" cy="128" rx="64" ry="50" fill="url(#heroBeeGrad)" stroke="#7A5A44" stroke-width="3"/>
+      <path d="M52 116 C 84 132 136 132 168 116" fill="none" stroke="#7A5A44" stroke-width="11" stroke-linecap="round" opacity=".8"/>
+      <path d="M62 146 C 90 158 130 158 158 146" fill="none" stroke="#7A5A44" stroke-width="10" stroke-linecap="round" opacity=".75"/>
+      <path d="M101 174 L110 190 L119 174 Z" fill="#7A5A44"/>
+      <g stroke="#7A5A44" stroke-width="3.6" fill="none" stroke-linecap="round">
+        <path d="M66 164 q-6 12 -14 16"/><path d="M88 174 q-2 12 -8 17"/>
+        <path d="M132 174 q2 12 8 17"/><path d="M154 164 q6 12 14 16"/>
+      </g>
+      <circle cx="57" cy="183" r="6.5" fill="#F59A3C" stroke="#7A5A44" stroke-width="2"/>
+      <circle cx="163" cy="183" r="6.5" fill="#F59A3C" stroke="#7A5A44" stroke-width="2"/>
+      <circle cx="110" cy="100" r="42" fill="url(#heroBeeGrad)" stroke="#7A5A44" stroke-width="3"/>
+      <circle cx="110" cy="100" r="42" fill="none" stroke="#E8A812" stroke-width="2" stroke-dasharray="3 5" opacity=".5"/>
+      <g class="antenna" stroke="#7A5A44" stroke-width="3.6" fill="none" stroke-linecap="round">
+        <path d="M78 34 C 66 14 54 8 44 10"/><path d="M120 32 C 132 12 144 6 154 8"/>
+      </g>
+      <circle cx="43" cy="10" r="7" fill="#CDB4DB" stroke="#7A5A44" stroke-width="2.6"/>
+      <circle cx="155" cy="8" r="7" fill="#CDB4DB" stroke="#7A5A44" stroke-width="2.6"/>
+      <circle cx="110" cy="78" r="41" fill="#F7D774" stroke="#7A5A44" stroke-width="3"/>
+      <circle cx="110" cy="78" r="41" fill="none" stroke="#E8A812" stroke-width="2" stroke-dasharray="3 5" opacity=".45"/>
+    </g><g id="beeFront" opacity="0">
+      <g class="wing-l">
+        <path d="M96 74 C 55 20 12 22 8 52 C 5 76 48 88 94 90 Z" fill="rgba(255,255,255,.5)" stroke="#A86B87" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M92 80 C 60 58 34 50 16 54" fill="none" stroke="#A86B87" stroke-width="1.8" opacity=".55" stroke-linecap="round"/>
+        <ellipse cx="40" cy="98" rx="27" ry="13" fill="rgba(255,255,255,.38)" stroke="#A86B87" stroke-width="1.8" transform="rotate(-16 40 98)"/>
+      </g>
+      <g class="wing-r">
+        <path d="M124 74 C 165 20 208 22 212 52 C 215 76 172 88 126 90 Z" fill="rgba(255,255,255,.5)" stroke="#A86B87" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M128 80 C 160 58 186 50 204 54" fill="none" stroke="#A86B87" stroke-width="1.8" opacity=".55" stroke-linecap="round"/>
+        <ellipse cx="180" cy="98" rx="27" ry="13" fill="rgba(255,255,255,.38)" stroke="#A86B87" stroke-width="1.8" transform="rotate(16 180 98)"/>
+      </g>
+      <!-- abdomen behind, stripes curving around its lower half -->
+      <ellipse cx="110" cy="128" rx="64" ry="50" fill="url(#heroBeeGrad)" stroke="#7A5A44" stroke-width="3"/>
+      <path d="M52 116 C 84 132 136 132 168 116" fill="none" stroke="#7A5A44" stroke-width="11" stroke-linecap="round" opacity=".8"/>
+      <path d="M62 146 C 90 158 130 158 158 146" fill="none" stroke="#7A5A44" stroke-width="10" stroke-linecap="round" opacity=".75"/>
+      <!-- dangling legs with pollen baskets -->
+      <g stroke="#7A5A44" stroke-width="3.6" fill="none" stroke-linecap="round">
+        <path d="M66 164 q-6 12 -14 16"/><path d="M88 174 q-2 12 -8 17"/>
+        <path d="M132 174 q2 12 8 17"/><path d="M154 164 q6 12 14 16"/>
+      </g>
+      <circle cx="57" cy="183" r="6.5" fill="#F59A3C" stroke="#7A5A44" stroke-width="2"/>
+      <circle cx="163" cy="183" r="6.5" fill="#F59A3C" stroke="#7A5A44" stroke-width="2"/>
+      <!-- fuzzy thorax -->
+      <circle cx="110" cy="100" r="42" fill="url(#heroBeeGrad)" stroke="#7A5A44" stroke-width="3"/>
+      <circle cx="110" cy="100" r="42" fill="none" stroke="#E8A812" stroke-width="2" stroke-dasharray="3 5" opacity=".5"/>
+      <!-- little arms -->
+      <ellipse cx="47" cy="118" rx="10" ry="16" fill="#FFD98A" stroke="#7A5A44" stroke-width="2.6" transform="rotate(18 47 118)"/>
+      <ellipse cx="173" cy="118" rx="10" ry="16" fill="#FFD98A" stroke="#7A5A44" stroke-width="2.6" transform="rotate(-18 173 118)"/>
+      <!-- antennae -->
+      <g class="antenna" stroke="#7A5A44" stroke-width="3.6" fill="none" stroke-linecap="round">
+        <path d="M92 42 C 82 22 68 14 56 18"/><path d="M128 42 C 138 22 152 14 164 18"/>
+      </g>
+      <circle cx="55" cy="18" r="7" fill="#CDB4DB" stroke="#7A5A44" stroke-width="2.6"/>
+      <circle cx="165" cy="18" r="7" fill="#CDB4DB" stroke="#7A5A44" stroke-width="2.6"/>
+      <!-- head -->
+      <circle cx="110" cy="78" r="41" fill="#FFF1CF" stroke="#7A5A44" stroke-width="3"/>
+      <circle cx="110" cy="78" r="41" fill="none" stroke="#E8A812" stroke-width="2" stroke-dasharray="3 5" opacity=".45"/>
+      <path d="M84 50 l-5 -7 M136 50 l5 -7" stroke="#7A5A44" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+      <g id="heroEyes">
+        <ellipse cx="94" cy="76" rx="10.5" ry="13.5" fill="#FFFDFB"/>
+        <ellipse cx="126" cy="76" rx="10.5" ry="13.5" fill="#FFFDFB"/>
+        <circle id="pupilL" cx="94" cy="78" r="6" fill="#5C374C"/>
+        <circle id="pupilR" cx="126" cy="78" r="6" fill="#5C374C"/>
+        <circle cx="96.2" cy="75" r="2.1" fill="#FFFFFF"/><circle cx="128.2" cy="75" r="2.1" fill="#FFFFFF"/>
+        <circle cx="92.4" cy="80.6" r="1.1" fill="#FFFFFF" opacity=".8"/><circle cx="124.4" cy="80.6" r="1.1" fill="#FFFFFF" opacity=".8"/>
+      </g>
+      <path d="M84 64 l-6 -4 M136 64 l6 -4" stroke="#5C374C" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="76" cy="92" rx="9" ry="5.5" fill="#FFC9D9" opacity=".85"/>
+      <ellipse cx="144" cy="92" rx="9" ry="5.5" fill="#FFC9D9" opacity=".85"/>
+      <path id="heroMouth" d="M100 92 Q110 102 120 92" fill="none" stroke="#5C374C" stroke-width="3.2" stroke-linecap="round"/>
+    </g></g></g></g></g>
+  </g>
+  <g id="butterflies"></g>
+  <g id="flowerQuotes"></g>
+  <g id="heroQuoteOuter" transform="translate(260 510)"><g id="heroQuote">
+    <path id="heroQuoteTail" d="M210 -8 Q 245 -24 275 -30 Q 248 -6 218 8 Z" fill="#FFFDFB" stroke="#A86B87" stroke-width="2.2" stroke-linejoin="round"/>
+    <rect x="-230" y="-17" width="460" height="34" rx="17" fill="#FFFDFB" opacity=".97" stroke="#A86B87" stroke-width="2.2"/>
+    <text text-anchor="middle" dy="0.35em" font-family="Caveat, cursive" font-size="22" font-weight="700" fill="#5C374C" textLength="424" lengthAdjust="spacingAndGlyphs">you are the sunshine of my little world ♡</text>
+  </g></g>
+  <g id="beeSay" transform="translate(650 385)" role="button" tabindex="0" aria-label="Pet the bee">
+    <g id="beeSayInner">
+      <path id="beeSayTail" d="M-110 0 Q -138 14 -165 24 Q -135 20 -106 10 Z" fill="#FFFDFB" stroke="#A86B87" stroke-width="2.2" stroke-linejoin="round"/>
+      <rect x="-118" y="-17" width="236" height="34" rx="17" fill="#FFFDFB" opacity=".97" stroke="#A86B87" stroke-width="2.2"/>
+      <text text-anchor="middle" dy="0.35em" font-family="Caveat, cursive" font-size="22" font-weight="700" fill="#5C374C">pet me pleaseeee ♡</text>
+    </g>
+  </g>
+  </svg>
+
+  <canvas id="introCanvas" aria-hidden="true"></canvas>
+
+  <p class="scene-caption show" id="sceneCaption">watch the butterflies…<small>something’s coming ♡</small></p>
+
+</div>
+
+<!-- the kiss mark on the screen -->
+<svg id="lipPrint" viewBox="0 0 120 80" aria-hidden="true">
+  <path d="M60 66 C 20 44 6 22 22 10 C 36 0 54 10 60 24 C 66 10 84 0 98 10 C 114 22 100 44 60 66 Z" fill="#FF8FA3" opacity=".9"/>
+  <path d="M14 40 C 38 30 82 30 106 42" fill="none" stroke="#FFF3EE" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+</svg>
+<div id="petalWipe" aria-hidden="true"></div>
+<div id="goodGirl" aria-live="polite">so sweet of youuu ♡</div>
+
+<!-- WARM PARCHMENT SCRAPBOOK (questions -> paper plane -> sealed letter) -->
+<section id="scrapbook" aria-label="Soft questions and a secret letter for Bee">
+  <div class="ambient-motes" id="ambientMotes" aria-hidden="true"></div>
+  <span class="scrap-corner scrap-tl" aria-hidden="true">🌼</span>
+  <span class="scrap-corner scrap-tr" aria-hidden="true">🌸</span>
+  <span class="scrap-corner scrap-bl" aria-hidden="true">🌿</span>
+  <span class="scrap-corner scrap-br" aria-hidden="true">🌻</span>
+
+  <div id="qStage">
+    <div class="q-card" id="qCard">
+      <div class="q-progress" id="qProgress" aria-hidden="true"></div>
+      <h2 class="q-text" id="qText"></h2>
+      <div class="q-options" id="qOptions"></div>
+    </div>
+  </div>
+
+  <div id="letterStage" aria-live="polite">
+    <span class="nye-stamp" id="nyeStamp">31 Dec · one last note before the year ends</span>
+    <p class="env-hint" id="envHint">a little letter just for you… tap to open ♡</p>
+    <div class="envelope-wrap" id="envelopeWrap" role="button" tabindex="0" aria-label="Sealed letter. Click to unlock and read.">
+      <div class="env-back"></div>
+      <div class="env-paper-peek"></div>
+      <div class="env-front"><div class="env-bottom"></div></div>
+      <div class="env-flap"></div>
+      <div class="wax-seal" aria-hidden="true">♡</div>
+    </div>
+
+    <div id="letterPwWrap">
+      <h3>it’s locked for Bee 🐝</h3>
+      <p>Enter the secret word to unlock this letter</p>
+      <form class="pw-row" id="letterPwForm" autocomplete="off">
+        <input id="letterPwInput" type="password" placeholder="secret password…">
+        <button class="btn small" type="submit">unlock</button>
+      </form>
+      <p id="letterPwHint" aria-live="polite"></p>
+    </div>
+
+    <article id="letterPaper" aria-label="Honest review of your year">
+      <div class="letter-bar" aria-hidden="true"><span id="letterBarFill"></span></div>
+      <span class="letter-stamp" aria-hidden="true">31 Dec</span>
+      <h2>My honest review of you this year ♡</h2>
+      <p class="letter-p">Heyyy, Bee...🥰</p>
+      <p class="letter-p">I am glad that you are in my life finally and hope we'll go long togetherr. We got introduced somewhere in betweenn this chapterr but it's last page noww but from tmrww its another chapter starting and in my book it will start as "Heyy, Beee ☺️"</p>
+      <p class="letter-p">It was great yearr with youu, ngl at starting I was doubting that am I disturbing you or whattt but you were having some bad timee as welll and I can understand thatt...☺️</p>
+      <p class="letter-p">Last 6 months were tough for both of uss, we both lose the person we wanted forever but itss lifee and this happenss 🙂. But I will try to be with youu as long as possible and be there for youuu....😘</p>
+      <p class="letter-p">I likeee uu theee wayy uuu areee, lotsss of loveee for uuuu in uppcommingg chappp..😽</p>
+      <p class="letter-sign">— always rooting for you 🐝</p>
+    </article>
+  </div>
+</section>
+
+<div id="reactionOverlay" aria-live="polite">
+  <div class="reaction-card">
+    <span class="reaction-emoji" id="reactionEmoji"></span>
+    <p class="reaction-msg" id="reactionMsg"></p>
+  </div>
+</div>
+
+<svg id="paperPlane" viewBox="0 0 100 100" aria-hidden="true">
+  <path d="M8 50 L92 14 L64 88 L46 58 Z" fill="#FFFDF7" stroke="#5C374C" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M92 14 L46 58 L46 78 L58 66" fill="#F2DEC4" stroke="#5C374C" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M22 48 L60 32" stroke="#FF8FA3" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
+</svg>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+<script>
+"use strict";
+/* GSAP powers the pro animation layer when available; the scene still runs without it. */
+const hasGsap = typeof gsap !== "undefined";
+if(hasGsap){
+  if(window.MotionPathPlugin) gsap.registerPlugin(MotionPathPlugin);
+  if(window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+}
+const $ = s => document.querySelector(s);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- intro: snowy valley, sequenced timeline, NO skip ----------
+   0-28s field sways in the wind; 23 mini bees sit on blossoms; 7 flower messages pop every 4s (from 4s) and stay
+   30.5s hero sunflower springs up; its message shows last, after all 7
+   33s   hero bee roams in from upper-right (4s, sprinkling), lands facing away, turns at ~38.4s: pet me pleaseeee
+   tap "click here to pet me" → bee kisses the screen, loops with a sparkle trail → seamless gate */
+const intro = $("#intro"), canvas = $("#introCanvas"), ctx = canvas.getContext("2d");
+const fieldSvg = $("#fieldSvg");
+let introDone = false, kissStarted = false;
+/* Refresh (or back/forward cache restore) always lands back on the flower-field landing scene */
+if("scrollRestoration" in history) history.scrollRestoration = "manual";
+function resetToLanding(){
+  intro.style.display = "flex";
+  intro.classList.remove("gone");
+  const sbEl = $("#scrapbook");
+  if(sbEl){ sbEl.style.display = "none"; sbEl.classList.remove("show"); }
+  if(location.hash) history.replaceState(null,"",location.pathname+location.search);
+  window.scrollTo(0,0);
+}
+resetToLanding();
+addEventListener("pageshow", e=>{
+  if(e.persisted){ resetToLanding(); location.reload(); }
+});
+let viewW = innerWidth, viewH = innerHeight;
+function sizeCanvas(){
+  const dpr = Math.min(window.devicePixelRatio||1, 2);
+  viewW = innerWidth; viewH = innerHeight;
+  canvas.width = Math.round(viewW*dpr); canvas.height = Math.round(viewH*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+sizeCanvas(); addEventListener("resize", sizeCanvas);
+
+/* responsive framing: the viewBox hugs the screen aspect around the centre composition,
+   so the hero sunflower, bee, messages and bubbles fit every screen shape */
+let sceneVis = {x:0,y:0,w:1000,h:700};
+let sceneHeroQuote = null;
+let sceneBeeSay = null;
+let layoutBubbleItems = null;
+const HERO_SUN = {x:500, y:459, r:105};
+const HERO_BEE = {x:540, y:396};
+function clampVal(v,lo,hi){ return Math.max(lo, Math.min(hi, v)); }
+function curvedTail(w,h,tx,ty,bx,by,s,gap){
+  const dx = (tx - bx) / s, dy = (ty - by) / s;
+  let ax, ay;
+  if(Math.abs(dx) > w/2 - 12 && Math.abs(dy) < h * 1.15){
+    ax = dx < 0 ? -w/2 + 8 : w/2 - 8;
+    ay = clampVal(dy * 0.35, -h/2 + 8, h/2 - 8);
+  } else {
+    ax = clampVal(dx * 0.55, -w/2 + 24, w/2 - 24);
+    ay = dy >= 0 ? h/2 - 5 : -h/2 + 5;
+  }
+  const vx = dx - ax, vy = dy - ay;
+  const dist = Math.hypot(vx, vy) || 1;
+  const ux = vx / dist, uy = vy / dist;
+  const px = -uy, py = ux;
+  const tailLen = clampVal(dist - (gap / s), 18, 92);
+  const tipX = ax + ux * tailLen, tipY = ay + uy * tailLen;
+  const bw = 8.5;
+  const b1x = ax + px * bw, b1y = ay + py * bw;
+  const b2x = ax - px * bw, b2y = ay - py * bw;
+  const bend = (dx < 0 ? -1 : 1) * 7;
+  const c1x = (b1x + tipX) * 0.5 + px * bend, c1y = (b1y + tipY) * 0.5 + py * bend;
+  const c2x = (b2x + tipX) * 0.5 + px * bend * 0.25, c2y = (b2y + tipY) * 0.5 + py * bend * 0.25;
+  const d = `M ${b1x.toFixed(1)} ${b1y.toFixed(1)} Q ${c1x.toFixed(1)} ${c1y.toFixed(1)} ${tipX.toFixed(1)} ${tipY.toFixed(1)} Q ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${b2x.toFixed(1)} ${b2y.toFixed(1)} Z`;
+  const ox = clampVal(((ax + w/2) / w) * 100, 0, 100).toFixed(1) + "%";
+  const oy = clampVal(((ay + h/2) / h) * 100, 0, 100).toFixed(1) + "%";
+  return {d, origin: ox + " " + oy, tipX: bx + tipX * s, tipY: by + tipY * s};
+}
+function computeVis(){
+  const a = innerWidth/Math.max(1,innerHeight), baseA = 1000/700;
+  let w,h,x,y;
+  if(a >= baseA){ w=1000; h=1000/a; x=0; y=350-h/2; }
+  else { h=700; w=700*a; x=500-w/2; y=0; }
+  sceneVis = {x:x,y:y,w:w,h:h};
+  fieldSvg.setAttribute("viewBox", x.toFixed(1)+" "+y.toFixed(1)+" "+w.toFixed(1)+" "+h.toFixed(1));
+  const hq = document.getElementById("heroQuoteOuter");
+  const hqInner = document.getElementById("heroQuote");
+  const hqTail = document.getElementById("heroQuoteTail");
+  if(hq){
+    /* main sunflower's message: right beside the hero sunflower, tail pointing to it */
+    const s = Math.min(.54, Math.max(.38, (w - 28) / 480));
+    const hw = 230 * s, hh = 17 * s;
+    let hx, hy, tx, ty;
+    if(w >= 620){
+      hx = clampVal(HERO_SUN.x - 122 - hw, x + hw + 10, x + w - hw - 10);
+      hy = clampVal(HERO_SUN.y + 42, y + hh + 12, y + h - hh - 12);
+      tx = HERO_SUN.x - 62; ty = HERO_SUN.y + 20;
+    } else {
+      hx = clampVal(HERO_SUN.x, x + hw + 10, x + w - hw - 10);
+      hy = clampVal(HERO_SUN.y + 148, y + hh + 12, y + h - hh - 18);
+      tx = HERO_SUN.x; ty = HERO_SUN.y + 82;
+    }
+    sceneHeroQuote = {x:hx, y:hy, s:s, hw:hw, hh:hh};
+    hq.setAttribute("transform", "translate("+hx.toFixed(0)+" "+hy.toFixed(0)+") scale("+s.toFixed(2)+")");
+    if(hqTail){
+      const t = curvedTail(460, 34, tx, ty, hx, hy, s, 10);
+      hqTail.setAttribute("d", t.d);
+      if(hqInner) hqInner.style.transformOrigin = t.origin;
+    }
+  }
+  const bs = document.getElementById("beeSay");
+  const bsInner = document.getElementById("beeSayInner");
+  const bsTail = document.getElementById("beeSayTail");
+  if(bs){
+    /* bee's message: right next to the main bee, tail pointing to the bee */
+    const s = Math.min(.44, Math.max(.34, (w - 24) / 360));
+    const hw = 118 * s, hh = 17 * s;
+    let bx, by;
+    if(w >= 620){
+      bx = clampVal(HERO_BEE.x + 56 + hw, x + hw + 10, x + w - hw - 10);
+      by = clampVal(HERO_BEE.y + 14, y + hh + 10, y + h - hh - 10);
+    } else {
+      bx = clampVal(HERO_BEE.x + 18 + hw * 0.65, x + hw + 10, x + w - hw - 10);
+      by = clampVal(HERO_BEE.y - 54, y + hh + 10, y + h - hh - 10);
+    }
+    sceneBeeSay = {x:bx, y:by, s:s, hw:hw, hh:hh};
+    bs.setAttribute("transform", "translate("+bx.toFixed(0)+" "+by.toFixed(0)+") scale("+s.toFixed(2)+")");
+    if(bsTail){
+      const t = curvedTail(236, 34, HERO_BEE.x, HERO_BEE.y, bx, by, s, 26);
+      bsTail.setAttribute("d", t.d);
+      if(bsInner) bsInner.style.transformOrigin = t.origin;
+    }
+  }
+}
+computeVis();
+let resizeT = null;
+addEventListener("resize", ()=>{
+  clearTimeout(resizeT);
+  resizeT = setTimeout(()=>{ computeVis(); if(layoutBubbleItems) layoutBubbleItems(); }, 120);
+});
+
+/* seeded random so the field looks the same every visit */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+const rand = mulberry32(20240);
+const NS = "http://www.w3.org/2000/svg";
+function svgEl(tag,attrs,parent){
+  const el = document.createElementNS(NS,tag);
+  for(const k in attrs) el.setAttribute(k,attrs[k]);
+  if(parent) parent.appendChild(el);
+  return el;
+}
+const flowerInners = [];
+const flowerHeads = []; /* every generated flower's head centre + radius, for bees to sit on */
+let heroSunflowerInner = null;
+function makeSunflower(parent,x,y,s){
+  const g = svgEl("g",{transform:`translate(${x} ${y}) scale(${s})`},parent);
+  const inner = svgEl("g",{class:"flower-sway"},g); inner.dataset.x = x; inner.dataset.y = y; flowerInners.push(inner);
+  /* stem: shadow pass + gradient pass + light catch-line */
+  svgEl("rect",{x:-56,y:-190,width:112,height:190,fill:"transparent"},inner); /* symmetric bbox: sway pivot = stem base */
+  svgEl("ellipse",{cx:3,cy:4,rx:17,ry:5,fill:"#A8C4D8",opacity:.45},inner); /* contact shadow */
+  svgEl("path",{d:"M-16 2 Q0 -7 16 2 Q8 6 0 5 Q-8 6 -16 2 Z",fill:"#CBE0EE",stroke:"#A8C4D8","stroke-width":1},inner); /* snow mound at the roots */
+  svgEl("path",{d:"M-7 2 q-8 -10 -15 -12 M-1 3 q-1 -12 1 -19 M6 2 q7 -10 13 -12",fill:"none",stroke:"#6FA287","stroke-width":2,"stroke-linecap":"round",opacity:.75},inner); /* grass blades gripping the base */
+  svgEl("path",{d:"M2 0 C -4 -34 8 -64 2 -96",fill:"none",stroke:"#3E6B4A","stroke-width":7,"stroke-linecap":"round",opacity:.55},inner);
+  svgEl("path",{d:"M0 0 C -6 -34 6 -64 0 -96",fill:"none",stroke:"url(#stemGrad)","stroke-width":5.5,"stroke-linecap":"round"},inner);
+  svgEl("path",{d:"M-1.6 -8 C -5 -36 4 -62 -1 -90",fill:"none",stroke:"#BFE3C8","stroke-width":1.8,"stroke-linecap":"round",opacity:.8},inner);
+  /* leaf with gradient, centre vein and side veins */
+  const leaf = svgEl("g",{},inner);
+  svgEl("path",{d:"M0 -38 C -26 -52 -44 -46 -56 -28 C -34 -16 -12 -24 0 -38 Z",fill:"url(#leafGrad)",stroke:"#3E6B4A","stroke-width":1.6,"stroke-linejoin":"round"},leaf);
+  svgEl("path",{d:"M-2 -37 C -18 -42 -34 -38 -50 -29",fill:"none",stroke:"#DFF2E4","stroke-width":1.8,"stroke-linecap":"round",opacity:.85},leaf);
+  svgEl("path",{d:"M-14 -43 l-4 -6 M-26 -42 l-4 -6 M-38 -38 l-3 -6",stroke:"#3E6B4A","stroke-width":1.2,"stroke-linecap":"round",opacity:.6},leaf);
+  const head = svgEl("g",{transform:"translate(0 -104)"},inner);
+  /* back petal layer (shadow) then main gradient petals, each with a centre vein */
+  for(let layer=0;layer<2;layer++){
+    for(let i=0;i<12;i++){
+      const jitter = (rand()-.5)*7, sc = (layer?1:.94)*(0.92+rand()*0.16);
+      const pg = svgEl("g",{transform:`rotate(${i*30+jitter}) scale(${sc})`+(layer?"":" translate(0 2.5)")},head);
+      svgEl("ellipse",{cx:0,cy:-27,rx:9,ry:24,fill:layer?"url(#sunPetalGrad)":"#E8A812",stroke:layer?"#D98E0B":"#C47E08","stroke-width":1.4},pg);
+      if(layer) svgEl("path",{d:"M0 -8 L0 -46",stroke:"#D98E0B","stroke-width":1.6,"stroke-linecap":"round",opacity:.65},pg);
+    }
+  }
+  /* centre: radial gradient disc + phyllotaxis seed spiral (golden angle) */
+  svgEl("circle",{cx:0,cy:0,r:17,fill:"url(#sunCenterGrad)",stroke:"#3E2410","stroke-width":1.6},head);
+  for(let i=0;i<30;i++){
+    const a = i*2.39996, r = 2.2*Math.sqrt(i)*0.92;
+    const sx = Math.cos(a)*r, sy = Math.sin(a)*r;
+    const seed = svgEl("ellipse",{cx:sx.toFixed(1),cy:sy.toFixed(1),rx:1.7,ry:2.7,fill:i%3?"#5C3A1E":"#A8743B",opacity:.9},head);
+    seed.setAttribute("transform",`rotate(${(a*57.3+90).toFixed(0)} ${sx.toFixed(1)} ${sy.toFixed(1)})`);
+  }
+  svgEl("ellipse",{cx:-6,cy:-8,rx:6,ry:3.4,fill:"#FFE9B8",opacity:.35,transform:"rotate(-24 -6 -8)"},head);
+  flowerHeads.push({x:x, y:y-104*s, r:51*s, type:"sunflower"});
+  return inner;
+}
+function makeLily(parent,x,y,s,fill){
+  const g = svgEl("g",{transform:`translate(${x} ${y}) scale(${s})`},parent);
+  const inner = svgEl("g",{class:"flower-sway"},g); inner.dataset.x = x; inner.dataset.y = y; flowerInners.push(inner);
+  svgEl("rect",{x:-56,y:-140,width:112,height:140,fill:"transparent"},inner); /* symmetric bbox: sway pivot = stem base */
+  svgEl("ellipse",{cx:3,cy:4,rx:15,ry:4.4,fill:"#A8C4D8",opacity:.45},inner);
+  svgEl("path",{d:"M-15 2 Q0 -6 15 2 Q7 5 0 4 Q-7 5 -15 2 Z",fill:"#CBE0EE",stroke:"#A8C4D8","stroke-width":1},inner);
+  svgEl("path",{d:"M-6 2 q-7 -9 -13 -11 M-1 3 q-1 -11 1 -17 M5 2 q6 -9 12 -11",fill:"none",stroke:"#6FA287","stroke-width":1.8,"stroke-linecap":"round",opacity:.75},inner);
+  svgEl("path",{d:"M1.5 0 C -3 -26 6 -48 1.5 -72",fill:"none",stroke:"#3E6B4A","stroke-width":5.5,"stroke-linecap":"round",opacity:.55},inner);
+  svgEl("path",{d:"M0 0 C -5 -26 5 -48 0 -72",fill:"none",stroke:"url(#stemGrad)","stroke-width":4.5,"stroke-linecap":"round"},inner);
+  const head = svgEl("g",{transform:"translate(0 -76)"},inner);
+  for(let i=0;i<6;i++){
+    const ang = i*60-90;
+    /* shadow copy, main petal, inner highlight petal, centre vein, speckles near the base */
+    const sh = svgEl("path",{d:"M0 0 C -13 -20 -11 -42 0 -56 C 11 -42 13 -20 0 0 Z",fill:"#D98AA6",opacity:.55},head);
+    sh.setAttribute("transform",`rotate(${ang}) translate(0 2) scale(.98)`);
+    const p = svgEl("path",{d:"M0 0 C -13 -20 -11 -42 0 -56 C 11 -42 13 -20 0 0 Z",fill:fill,stroke:"#B76E8C","stroke-width":1.4},head);
+    p.setAttribute("transform",`rotate(${ang})`);
+    const hl = svgEl("path",{d:"M0 -4 C -8 -20 -7 -38 0 -50 C 7 -38 8 -20 0 -4 Z",fill:"#FFFFFF",opacity:.38},head);
+    hl.setAttribute("transform",`rotate(${ang})`);
+    const vein = svgEl("path",{d:"M0 -6 C 1 -22 1 -36 0 -50",fill:"none",stroke:"#B7436B","stroke-width":1.2,"stroke-linecap":"round",opacity:.55},head);
+    vein.setAttribute("transform",`rotate(${ang})`);
+    [[-3,-14],[2.5,-20],[-1,-27]].forEach(([dx,dy])=>{
+      const dot = svgEl("circle",{cx:dx,cy:dy,r:1.15,fill:"#A03A5C",opacity:.55},head);
+      dot.setAttribute("transform",`rotate(${ang})`);
+    });
+  }
+  svgEl("circle",{cx:0,cy:-8,r:5,fill:"#FFD66B",stroke:"#C98A1B","stroke-width":1.2},head);
+  [[-9,-16],[9,-15],[0,-22]].forEach(([dx,dy])=>svgEl("circle",{cx:dx,cy:dy,r:1.8,fill:"#FFE9A8"},head));
+  flowerHeads.push({x:x, y:y-76*s, r:56*s, type:"lily"});
+}
+function buildField(){
+  const back = $("#fieldBack"), mid = $("#fieldMid"), front = $("#fieldFront");
+  const lilyCols = ["#FFC9D9","#FFF3EE","#E7C6E8","#FFDDE8"];
+  function row(layer,y,sMin,sMax,count){
+    for(let i=0;i<count;i++){
+      const x = 30 + (930/count)*i + (rand()*46-23);
+      if(x>438 && x<562) continue; /* keep the centre clear for the magical lily */
+      const s = sMin + rand()*(sMax-sMin);
+      /* sides are pure: sunflowers live on the left of the hero sunflower, lilies on the right */
+      if(x<500) makeSunflower(layer,x,y,s);
+      else makeLily(layer,x,y,s,lilyCols[Math.floor(rand()*lilyCols.length)]);
+    }
+  }
+  row(back,478,.36,.5,18);   /* distant scatter row along the mountain foot */
+  row(back,516,.5,.68,20);
+  row(mid,552,.6,.8,14);     /* mid scatter row */
+  row(mid,592,.72,.95,17);
+  row(front,682,1.15,1.52,15);
+  /* hero sunflower at the centre in its own frontmost layer, so it sits in front of the rest of the field —
+     hidden until the main-message moment, then springs up for the bee to land on */
+  const heroSunLayer = $("#heroSunflowerLayer") || mid;
+  heroSunflowerInner = makeSunflower(heroSunLayer,500,672,2.05);
+  heroSunflowerInner.setAttribute("id","heroSunflowerInner");
+  heroSunflowerInner.style.opacity = "0";
+  /* corner bouquets framing the foreground */
+  [[46,668],[96,684],[140,660],[860,660],[904,684],[954,668],[70,640],[930,640]].forEach(([x,y],i)=>{
+    if(x<500) makeSunflower(front,x,y,.8+rand()*.3);
+    else makeLily(front,x,y,.85+rand()*.3,lilyCols[i%lilyCols.length]);
+  });
+  makeSunflower(back,58,500,.85);
+  makeLily(mid,948,596,.9,"#FFC9D9");
+  makeSunflower(back,150,508,.7);
+  makeLily(mid,845,588,.8,"#E7C6E8");
+  /* dedicated side blocks: exactly 23 sunflowers on the left, 23 lilies on the right of the hero sunflower */
+  [{y:502,n:5},{y:548,n:6},{y:596,n:6},{y:644,n:6}].forEach((r,ri)=>{
+    for(let i=0;i<r.n;i++){
+      const t = r.n===1 ? .5 : i/(r.n-1);
+      const lx = 58 + 372*t + (rand()*22-11);
+      makeSunflower(ri<2?back:mid, lx, r.y+(rand()*10-5), .55+ri*.13+rand()*.1);
+      const rx = 945 - 372*t + (rand()*22-11);
+      makeLily(ri<2?back:mid, rx, r.y+(rand()*10-5), .6+ri*.13+rand()*.1, lilyCols[(i+ri)%lilyCols.length]);
+    }
+  });
+  /* very near foreground: large blooms cropped by the bottom corners, close to the viewer */
+  [[36,716,1.9],[128,722,1.7],[205,714,1.55],[795,714,1.55],[872,722,1.7],[964,716,1.9],[262,724,1.45],[738,724,1.45]].forEach(([x,y,s],i)=>{
+    if(x<500) makeSunflower(front,x,y,s);
+    else makeLily(front,x,y,s*0.95,lilyCols[i%lilyCols.length]);
+  });
+  /* terraced flower patches on both hillsides (lavender / pink / gold rows) */
+  const terraces = [
+    {x0:56,x1:362,y:498,c:"#CDB4DB"},{x0:88,x1:330,y:522,c:"#FFB3C1"},{x0:130,x1:290,y:545,c:"#FFD66B"},
+    {x0:640,x1:944,y:500,c:"#FFB3C1"},{x0:676,x1:916,y:524,c:"#CDB4DB"},{x0:716,x1:878,y:548,c:"#FFC9D9"}
+  ];
+  terraces.forEach(row=>{
+    for(let x=row.x0;x<row.x1;x+=17){
+      const jx=x+(rand()*8-4), jy=row.y+(rand()*7-3.5);
+      svgEl("ellipse",{cx:jx.toFixed(1),cy:jy.toFixed(1),rx:4.6,ry:3.2,fill:row.c,opacity:.85},back);
+      svgEl("circle",{cx:jx.toFixed(1),cy:(jy-1).toFixed(1),r:1.5,fill:"#FFF6EC",opacity:.9},back);
+    }
+  });
+  /* grass tufts along the bottom */
+  for(let i=0;i<26;i++){
+    const x = 16+rand()*968;
+    const tuft = svgEl("path",{d:`M${x} 700 q4 -32 -6 -50 M${x+8} 700 q-3 -38 8 -56 M${x+15} 700 q8 -27 19 -38`,fill:"none",stroke:"#7FA8A0","stroke-width":3.5,"stroke-linecap":"round",opacity:.8,class:"grass-tuft"},front);
+    tuft.dataset.x = x; tuft.dataset.y = 700;
+  }
+}
+buildField();
+
+/* ---------- pro animation layer (GSAP when available, CSS fallback otherwise) ---------- */
+if(hasGsap && !reduced){
+  /* flowers spring up from the ground, left-to-right, with overshoot */
+  gsap.set(flowerInners,{scale:0,transformOrigin:"50% 100%"});
+  gsap.to(flowerInners,{
+    scale:1,duration:1.15,ease:"back.out(1.9)",stagger:{each:0.045,from:"start"},
+    onComplete(){
+      /* sway is now driven by the unified wind director below (ambient + random gusts + cursor momentum) */
+      /* slow light parallax: layers drift at different depths behind her pointer */
+      const layers = [["#mountFar",3],["#mountNear",6],["#fieldBack",7],["#fieldMid",13],["#fieldFront",22]].map(([sel,amt])=>({
+        x:gsap.quickTo(sel,"x",{duration:1.1,ease:"power3.out"}),
+        y:gsap.quickTo(sel,"y",{duration:1.1,ease:"power3.out"}),amt
+      }));
+      addEventListener("pointermove",e=>{
+        if(introDone) return;
+        const nx=(e.clientX/innerWidth-.5)*2, ny=(e.clientY/innerHeight-.5)*2;
+        layers.forEach(l=>{ l.x(-nx*l.amt); l.y(-ny*l.amt*.55); });
+      },{passive:true});
+    }
+  });
+  /* animals peek in after the field grows */
+  /* animals settle in from their feet (scale anchored at the ground, never rising through it) */
+}else{
+  flowerInners.forEach(el=>{ el.classList.add("css-sway"); el.style.animationDelay = (-(+el.dataset.x/1000)*2.2).toFixed(2)+"s"; });
+}
+
+/* ---------- unified wind director ----------
+   One wind value per flower = ambient breeze + random travelling gusts + cursor momentum ripples.
+   Springs per flower (target + velocity + damping) give overshoot/ripple; the same wind drives
+   the canvas petals and the nature-audio wind gain, so sight and sound stay perfectly in sync. */
+const windState = {x:0.12, env:0.12};
+const windFlowers = flowerInners.map(el=>({
+  el, x:+el.dataset.x||0, y:+el.dataset.y||650, angle:0, vel:0,
+  phase:Math.random()*6.28, amp:1
+}));
+document.querySelectorAll(".grass-tuft").forEach(el=>windFlowers.push({
+  el, x:+el.dataset.x||0, y:700, angle:0, vel:0, phase:Math.random()*6.28, amp:0.65
+}));
+const ptrTrail = [];
+const ptrVel = {x:0,y:0};
+let lastPtr = null, lastPtrT = 0, lastMoveT = 0;
+function svgPointFromEvent(e){
+  try{
+    const pt = fieldSvg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    const m = fieldSvg.getScreenCTM();
+    if(m){ const p = pt.matrixTransform(m.inverse()); return {x:p.x,y:p.y}; }
+  }catch(err){ /* fall through to % mapping */ }
+  return {x:e.clientX/Math.max(1,innerWidth)*1000, y:e.clientY/Math.max(1,innerHeight)*700};
+}
+function onPtrWind(e){
+  if(introDone) return;
+  const now = performance.now(), p = svgPointFromEvent(e);
+  if(lastPtr){
+    const dt = Math.max(1, now-lastPtrT);
+    let vx = (p.x-lastPtr.x)/dt*1000, vy = (p.y-lastPtr.y)/dt*1000;
+    const mag = Math.hypot(vx,vy), cap = 2600;
+    if(mag>cap){ vx*=cap/mag; vy*=cap/mag; }
+    ptrVel.x += (vx-ptrVel.x)*0.35;   /* momentum smoothing: direction turns gradually, never snaps */
+    ptrVel.y += (vy-ptrVel.y)*0.35;
+  }
+  const last = ptrTrail[ptrTrail.length-1];
+  if(!last || Math.hypot(p.x-last.x,p.y-last.y) > 6){
+    ptrTrail.push({x:p.x,y:p.y,t:now});
+    while(ptrTrail.length && now-ptrTrail[0].t > 750) ptrTrail.shift();
+  }
+  lastPtr = p; lastPtrT = now; lastMoveT = now;
+}
+addEventListener("pointermove", onPtrWind, {passive:true});
+addEventListener("pointerdown", onPtrWind, {passive:true});
+
+const gust = {t0:0, dur:0, strength:0, dir:1, next:2600};
+let windLastT = performance.now();
+function windTick(now){
+  if(introDone) return;
+  const dt = Math.min(.05, Math.max(.001,(now-windLastT)/1000));
+  windLastT = now;
+  /* momentum decay: strong just after a move, fading smoothly to rest */
+  const decay = Math.exp(-dt*(now-lastMoveT<140 ? 1.1 : 2.6));
+  ptrVel.x *= decay; ptrVel.y *= decay;
+  while(ptrTrail.length && now-ptrTrail[0].t > 750) ptrTrail.shift();
+  /* schedule the next random gust */
+  if(now >= gust.next){
+    gust.t0 = now + 400;
+    gust.dur = 2600 + Math.random()*2200;
+    gust.strength = .5 + Math.random()*.9;
+    gust.dir = Math.random() < .82 ? 1 : -1;
+    gust.next = gust.t0 + gust.dur + 3400 + Math.random()*4600;
+  }
+  let gustEnv = 0;
+  const cursorBendBase = Math.max(-17, Math.min(17, ptrVel.x*0.006));
+  for(const f of windFlowers){
+    let target = Math.sin(now*0.0011 + f.x*0.011 + f.phase) * 1.7 * f.amp;
+    if(gust.dur){
+      const travel = gust.dir>0 ? (f.x/1000)*950 : ((1000-f.x)/1000)*950;
+      const lt = (now - gust.t0 - travel)/gust.dur;
+      if(lt>0 && lt<1){
+        const env = Math.sin(lt*Math.PI);
+        target += gust.dir * gust.strength * 11 * env * (0.65 + ((Math.round(f.x)*37)%10)/22) * f.amp;
+        if(env*gust.strength > gustEnv) gustEnv = env*gust.strength;
+      }
+    }
+    /* cursor ripple: nearest recent trail point, gaussian falloff, fresher = stronger */
+    let influence = 0;
+    for(const tp of ptrTrail){
+      const dx = f.x-tp.x, dy = f.y-tp.y, d2 = dx*dx+dy*dy;
+      if(d2 < 340*340){
+        const fall = Math.exp(-d2/(2*185*185));
+        const fresh = 1 - ((now-tp.t)/750)*0.55;
+        const v = fall*fresh;
+        if(v>influence) influence = v;
+      }
+    }
+    target += cursorBendBase * influence * f.amp;
+    /* spring toward target (overshoot = ripple life) */
+    f.vel += (target - f.angle) * 110 * dt;
+    f.vel *= Math.exp(-6.5*dt);
+    f.angle += f.vel * dt;
+    if(hasGsap) gsap.set(f.el,{rotation:f.angle,transformOrigin:"50% 100%"});
+    else f.el.style.transform = `rotate(${f.angle.toFixed(2)}deg)`;
+  }
+  const cursorMag = Math.min(1.6, Math.hypot(ptrVel.x,ptrVel.y)/900);
+  windState.x = Math.max(-1.9, Math.min(1.9, gust.dir*gustEnv + ptrVel.x/700));
+  windState.env = Math.min(1.6, gustEnv + cursorMag*.7 + .12);
+  requestAnimationFrame(windTick);
+}
+if(!reduced){
+  setTimeout(()=>{
+    document.querySelectorAll(".flower-sway.css-sway").forEach(el=>el.classList.remove("css-sway"));
+    requestAnimationFrame(windTick);
+  }, hasGsap ? 1700 : 350);
+}
+
+/* drifting petals + sparkles ("sprinkle" texture layer)
+   Technique: pre-rendered soft sprites (gradient petal with vein / 4-point star glow),
+   drawn with drawImage — far cheaper and softer than filling shapes every frame.
+   Petals tumble (scaleX oscillation = fake 3D flip), depth by size/alpha,
+   sparks drawn additively ('lighter') so they genuinely glow over the flowers. */
+let petalRaf = null;
+function petalSprite(base,tip,vein){
+  const c=document.createElement("canvas"); c.width=64; c.height=40;
+  const g=c.getContext("2d");
+  const grad=g.createLinearGradient(4,20,60,20);
+  grad.addColorStop(0,base); grad.addColorStop(1,tip);
+  g.fillStyle=grad;
+  g.beginPath();
+  g.moveTo(4,20);
+  g.bezierCurveTo(18,2,46,2,60,20);
+  g.bezierCurveTo(46,38,18,38,4,20);
+  g.fill();
+  g.strokeStyle=vein; g.globalAlpha=.55; g.lineWidth=1.6; g.lineCap="round";
+  g.beginPath(); g.moveTo(8,20); g.quadraticCurveTo(32,16,56,20); g.stroke();
+  g.globalAlpha=.28; g.strokeStyle="#FFFFFF"; g.lineWidth=1.2;
+  g.beginPath(); g.moveTo(10,15); g.quadraticCurveTo(30,8,48,13); g.stroke();
+  return c;
+}
+function sparkSprite(mid,outer){
+  const c=document.createElement("canvas"); c.width=128; c.height=128;
+  const g=c.getContext("2d");
+  const rg=g.createRadialGradient(64,64,0,64,64,64);
+  rg.addColorStop(0,"rgba(255,255,255,1)");
+  rg.addColorStop(.25,mid);
+  rg.addColorStop(1,outer);
+  g.fillStyle=rg; g.beginPath(); g.arc(64,64,64,0,7); g.fill();
+  const sg=g.createLinearGradient(64,0,64,128);
+  sg.addColorStop(0,"rgba(255,255,255,.95)"); sg.addColorStop(.5,mid); sg.addColorStop(1,"rgba(255,255,255,.95)");
+  g.fillStyle=sg;
+  g.beginPath();
+  g.moveTo(64,2); g.quadraticCurveTo(70,58,126,64); g.quadraticCurveTo(70,70,64,126);
+  g.quadraticCurveTo(58,70,2,64); g.quadraticCurveTo(58,58,64,2);
+  g.fill();
+  return c;
+}
+function startPetals(){
+  const petalSprites = [
+    petalSprite("#FF8FA3","#FFDDE8","#D6497A"),
+    petalSprite("#B794D9","#EDE4F7","#8A6BA8"),
+    petalSprite("#FFD166","#FFF0C2","#D99A16"),
+    petalSprite("#FFF6EC","#FFE3EE","#D9A0B6"),
+    petalSprite("#8FCBA9","#E2F4E6","#4E8A5C")
+  ];
+  const sparkSprites = [
+    sparkSprite("rgba(255,214,107,.85)","rgba(255,214,107,0)"),
+    sparkSprite("rgba(255,179,193,.85)","rgba(255,179,193,0)"),
+    sparkSprite("rgba(205,180,219,.85)","rgba(205,180,219,0)")
+  ];
+  const small = innerWidth < 640;
+  const petals = Array.from({length: small?26:44},()=>{
+    const z = .35+Math.random()*.95;
+    return {
+      x:Math.random()*viewW, y:Math.random()*viewH, z,
+      rot:Math.random()*6.28, rotV:(Math.random()-.5)*.015,
+      phase:Math.random()*6.28, flutterF:.6+Math.random()*1.4, swayF:.4+Math.random()*.8,
+      fall:.22+.55*z, sp:Math.floor(Math.random()*petalSprites.length)
+    };
+  }).sort((a,b)=>a.z-b.z);
+  const sparks = Array.from({length: small?30:58},()=>({
+    x:Math.random()*viewW, y:Math.random()*viewH,
+    r:5+Math.random()*13, phase:Math.random()*6.28,
+    vx:(Math.random()-.5)*.25, vy:-.12+Math.random()*.3,
+    sp:Math.floor(Math.random()*sparkSprites.length)
+  }));
+  function drawFrame(now){
+    const gust = windState.x; /* same wind the flowers feel — signed, follows gusts + cursor */
+    ctx.clearRect(0,0,viewW,viewH);
+    petals.forEach(p=>{
+      p.y += p.fall*(1+Math.abs(gust)*.3);
+      p.x += Math.sin(now*0.001*p.swayF+p.phase)*.5 + gust*.8*p.z + .12;
+      p.rot += p.rotV;
+      if(p.y>viewH+34){ p.y=-34; p.x=Math.random()*viewW; }
+      if(p.x>viewW+34){ p.x=-34; }
+      if(p.x<-34){ p.x=viewW+34; }
+      const w = 15+27*p.z, h = w*.625;
+      const tumble = Math.cos(now*0.002*p.flutterF+p.phase) * .75;
+      ctx.save();
+      ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.scale(Math.sign(tumble||1)*Math.max(.22,Math.abs(tumble)),1);
+      ctx.globalAlpha = .4+.5*p.z;
+      ctx.drawImage(petalSprites[p.sp],-w/2,-h/2,w,h);
+      ctx.restore();
+    });
+    ctx.globalCompositeOperation = "lighter";
+    sparks.forEach(s=>{
+      s.x += s.vx + Math.sin(now*0.0008+s.phase)*.25 + gust*.5;
+      s.y += s.vy;
+      if(s.y<-30){ s.y=viewH+30; s.x=Math.random()*viewW; }
+      if(s.y>viewH+30){ s.y=-30; }
+      if(s.x>viewW+30){ s.x=-30; }
+      if(s.x<-30){ s.x=viewW+30; }
+      const tw = .3+.7*(.5+.5*Math.sin(now*0.003+s.phase));
+      const size = s.r*2*(0.8+0.3*Math.sin(now*0.004+s.phase*2));
+      ctx.globalAlpha = tw*.85;
+      ctx.drawImage(sparkSprites[s.sp],s.x-size/2,s.y-size/2,size,size);
+    });
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
+  }
+  if(reduced){ drawFrame(1200); return; }
+  (function tick(now){
+    if(introDone) return;
+    drawFrame(now||0);
+    petalRaf = requestAnimationFrame(tick);
+  })(0);
+}
+startPetals();
+
+/* small visiting bees: fly to a flower, sit a while, move on (loops forever) */
+/* perch spots anchored to REAL flower heads (recorded while generating the field):
+   each bee sits on a blossom head, sized to that head — bee width ≈ 32% of head diameter */
+const perchCandidates = flowerHeads
+  .filter(f=>f.r>=28 && f.r<=85)
+  .sort((a,b)=>a.x-b.x);
+const beeSpots = [];
+{
+  const step = Math.max(1, Math.floor(perchCandidates.length/12));
+  for(let i=0;i<perchCandidates.length && beeSpots.length<12;i+=step){
+    const hd = perchCandidates[i];
+    beeSpots.push({x:hd.x, y:hd.y-hd.r*0.45, r:hd.r, rot:Math.random()*16-8});
+  }
+}
+function assignBeeSpot(b,idx){
+  const hd = beeSpots[idx];
+  b.spot = idx;
+  b.to = {x:hd.x, y:hd.y, rot:hd.rot};
+  b.scale = Math.max(.16, Math.min(.46, (hd.r*2*0.32)/72));
+}
+function miniBeeSVG(i){
+  return `
+  <defs><radialGradient id="mbG${i}" cx=".42" cy=".35" r=".85">
+    <stop offset="0" stop-color="#FFE9A8"/><stop offset=".55" stop-color="#FFD66B"/><stop offset="1" stop-color="#F5B93F"/>
+  </radialGradient></defs>
+  <ellipse class="wing" cx="15" cy="15" rx="15" ry="8" fill="rgba(255,255,255,.78)" stroke="#5C374C" stroke-width="1.8" transform="rotate(-26 15 15)"/>
+  <ellipse class="wing" cx="57" cy="14" rx="15" ry="8" fill="rgba(255,255,255,.78)" stroke="#5C374C" stroke-width="1.8" transform="rotate(24 57 14)"/>
+  <path d="M26 10 C 21 3 15 1 11 3 M46 10 C 51 3 57 1 61 3" fill="none" stroke="#5C374C" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="10" cy="3" r="3" fill="#FF8FA3" stroke="#5C374C" stroke-width="1.6"/>
+  <circle cx="62" cy="3" r="3" fill="#FF8FA3" stroke="#5C374C" stroke-width="1.6"/>
+  <ellipse cx="36" cy="35" rx="25" ry="20" fill="url(#mbG${i})" stroke="#5C374C" stroke-width="2.4"/>
+  <ellipse cx="36" cy="35" rx="25" ry="20" fill="none" stroke="#E8A812" stroke-width="1.4" stroke-dasharray="2.5 3.5" opacity=".55"/>
+  <path d="M14 29 Q36 38 58 29" fill="none" stroke="#5C374C" stroke-width="6" opacity=".85" stroke-linecap="round"/>
+  <path d="M15 44 Q36 51 57 44" fill="none" stroke="#5C374C" stroke-width="5" opacity=".8" stroke-linecap="round"/>
+  <ellipse cx="36" cy="39" rx="14" ry="11.5" fill="#FFF6EC"/>
+  <circle cx="31" cy="37.5" r="2.7" fill="#5C374C"/><circle cx="41" cy="37.5" r="2.7" fill="#5C374C"/>
+  <circle cx="31.9" cy="36.6" r="1" fill="#FFFFFF"/><circle cx="41.9" cy="36.6" r="1" fill="#FFFFFF"/>
+  <path d="M33 42.5 Q36 45 39 42.5" fill="none" stroke="#5C374C" stroke-width="1.9" stroke-linecap="round"/>
+  <ellipse cx="26.5" cy="42" rx="3.4" ry="2.1" fill="#FFB3C1" opacity=".9"/>
+  <ellipse cx="45.5" cy="42" rx="3.4" ry="2.1" fill="#FFB3C1" opacity=".9"/>
+  <path d="M28 54 q-2 3 -5 3 M36 55 q0 3 -3 4 M44 54 q2 3 5 3" stroke="#5C374C" stroke-width="2" fill="none" stroke-linecap="round"/>
+`;
+}
+/* 23 mini bees, living inside the SVG layer (below the hero bee, above the flowers) */
+const miniLayer = $("#miniBees");
+const miniBees = [];
+for(let i=0;i<23;i++){
+  const g = document.createElementNS(NS,"g");
+  g.setAttribute("class","mini-bee-g"); g.setAttribute("aria-hidden","true");
+  g.innerHTML = `<g transform="translate(-36 -29)">${miniBeeSVG(i)}</g>`;
+  miniLayer.appendChild(g);
+  const spot = i % beeSpots.length;
+  const bee = {
+    el:g, spot, phase:Math.random()*8, state:"fly", t:-Math.random()*2,
+    scale:0.3,
+    from:{x:120+((i*97)%760), y:140+((i*53)%160)}, to:null
+  };
+  assignBeeSpot(bee, spot);
+  miniBees.push(bee);
+}
+function setBeeTransform(b,x,y,rot){
+  b.el.setAttribute("transform",`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${b.scale.toFixed(2)})`);
+}
+function tickMiniBees(now){
+  if(introDone) return;
+  miniBees.forEach((b)=>{
+    b.el.classList.toggle("flying", b.state!=="sit");
+    b.t += 0.016;
+    if(b.t < 0){ setBeeTransform(b,b.from.x,b.from.y,0); return; }
+    if(b.state==="fly"){
+      const dur = 2.4, k = Math.min(b.t/dur,1), e = k*k*(3-2*k);
+      const x = b.from.x+(b.to.x-b.from.x)*e;
+      const y = b.from.y+(b.to.y-b.from.y)*e - Math.sin(k*Math.PI)*26 + Math.sin(now/240+b.phase)*4;
+      const bank = Math.max(-24,Math.min(24,(b.to.x-b.from.x)*0.05)) + Math.sin(now/300+b.phase)*6;
+      setBeeTransform(b,x,y,bank);
+      if(k>=1){ b.state="sit"; b.t=0; setBeeTransform(b,b.to.x,b.to.y,b.to.rot); }
+    } else {
+      setBeeTransform(b,b.to.x,b.to.y+Math.sin(now/500+b.phase)*2,b.to.rot);
+      if(b.t>3.6){ /* sit a good while on the blossom before moving on */
+        b.from = {x:b.to.x,y:b.to.y};
+        let next = (b.spot+1+Math.floor(Math.random()*3)) % beeSpots.length;
+        if(next===b.spot) next = (next+1) % beeSpots.length;
+        assignBeeSpot(b,next); b.state="fly"; b.t=0;
+      }
+    }
+  });
+  requestAnimationFrame(tickMiniBees);
+}
+if(!reduced) requestAnimationFrame(tickMiniBees);
+else miniBees.forEach((b,i)=>{ const s=beeSpots[i%beeSpots.length]; setBeeTransform(b,s.x,s.y,s.rot); });
+
+/* seven butterflies across the central visible band */
+const butterflySpots = [[345,185],[385,265],[475,150],[565,235],[655,175],[615,325],[350,345]];
+(function buildButterflies(){
+  const layer = $("#butterflies");
+  if(!layer) return;
+  const cols = [["#CDB4DB","#E7C6E8"],["#FFB3C1","#FFDDE8"],["#A8D8EA","#DFF3FA"],["#FFD66B","#FFF0C2"],["#FFC9D9","#FFF6EC"],["#B794D9","#EDE4F7"],["#FF9E9E","#FFE3E3"]];
+  butterflySpots.forEach(([x,y],i)=>{
+    const [c1,c2] = cols[i%cols.length];
+    const g = document.createElementNS(NS,"g");
+    g.setAttribute("transform",`translate(${x} ${y}) scale(${(0.34+(i%3)*0.06).toFixed(2)})`);
+    g.setAttribute("aria-hidden","true");
+    g.innerHTML = `<g class="butterfly-wander" style="animation-delay:${(-i*1.9).toFixed(1)}s;animation-duration:${(11+i*1.3).toFixed(1)}s">
+      <g class="wing-flutter-l">
+        <path d="M0 0 C -26 -22 -44 -14 -42 4 C -40 18 -20 16 0 6 Z" fill="${c1}" stroke="#5C374C" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M0 6 C -22 6 -30 18 -22 26 C -14 33 -2 22 0 6 Z" fill="${c2}" stroke="#5C374C" stroke-width="2.6" stroke-linejoin="round"/>
+        <circle cx="-24" cy="-4" r="4" fill="#FFF6EC"/><circle cx="-15" cy="16" r="3" fill="#FFF6EC"/>
+      </g>
+      <g class="wing-flutter-r">
+        <path d="M0 0 C 26 -22 44 -14 42 4 C 40 18 20 16 0 6 Z" fill="${c1}" stroke="#5C374C" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M0 6 C 22 6 30 18 22 26 C 14 33 2 22 0 6 Z" fill="${c2}" stroke="#5C374C" stroke-width="2.6" stroke-linejoin="round"/>
+        <circle cx="24" cy="-4" r="4" fill="#FFF6EC"/><circle cx="15" cy="16" r="3" fill="#FFF6EC"/>
+      </g>
+      <path d="M-2 -10 C -8 -20 -14 -24 -20 -26 M2 -10 C 8 -20 14 -24 20 -26" fill="none" stroke="#5C374C" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="-21" cy="-26" r="3" fill="#5C374C"/><circle cx="21" cy="-26" r="3" fill="#5C374C"/>
+      <ellipse cx="0" cy="2" rx="4.4" ry="15" fill="#5C374C"/>
+      <circle cx="0" cy="-11" r="5" fill="#5C374C"/>
+    </g>`;
+    layer.appendChild(g);
+  });
+})();
+
+/* ---------- 11 appreciations: first 7 on the 7 butterflies, remaining 4 randomly on flowers (2 left, 2 right) ---------- */
+const flowerQuotes = [];
+(function buildFlowerQuotes(){
+  const layer = $("#flowerQuotes");
+  if(!layer) return;
+  const butterflyLines = [
+    "hey Bee, you’re illegally cute",
+    "still my favourite notification",
+    "even flowers lean closer to you",
+    "softest soul, sweetest smile",
+    "10/10 would share my honey with you",
+    "being near you feels like home",
+    "my quiet kind of magic"
+  ];
+  const extraFlowerLines = [
+    "every petal here reminds me of you",
+    "officially the sweetest in the field",
+    "always rooting for your smile",
+    "warning: you cause instant smiling"
+  ];
+  function shuffle(arr){
+    const a = [...arr];
+    for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a;
+  }
+  function pickTwoSpread(pool){
+    const cands = shuffle(pool);
+    const out = [];
+    for(const hd of cands){
+      if(!out.length || Math.hypot(hd.x - out[0].x, hd.y - out[0].y) > 95){
+        out.push(hd);
+        if(out.length === 2) break;
+      }
+    }
+    for(const hd of cands){
+      if(out.length === 2) break;
+      if(!out.includes(hd)) out.push(hd);
+    }
+    return out;
+  }
+  const leftPool = flowerHeads.filter(f=>f.type==="sunflower" && f.x < 395 && f.y >= 400 && f.y <= 620 && f.r >= 24 && f.r <= 85);
+  const rightPool = flowerHeads.filter(f=>f.type==="lily" && f.x > 605 && f.y >= 400 && f.y <= 620 && f.r >= 24 && f.r <= 85);
+  const chosenFlowers = [
+    ...pickTwoSpread(leftPool).map(hd=>({hd, side:-1})),
+    ...pickTwoSpread(rightPool).map(hd=>({hd, side:1}))
+  ];
+  const shuffledExtra = shuffle(extraFlowerLines);
+  const prefs = [
+    {side:-1, dy:-22}, /* [345,185] upper-left */
+    {side:-1, dy:-2},  /* [385,265] mid-left */
+    {side:0,  dy:-46}, /* [475,150] top-center above sunflower */
+    {side:1,  dy:-14}, /* [565,235] mid-right */
+    {side:1,  dy:-26}, /* [655,175] upper-right */
+    {side:1,  dy:-2},  /* [615,325] lower-right */
+    {side:-1, dy:2}    /* [350,345] lower-left */
+  ];
+  const pairs = [
+    ...butterflySpots.map((pt,i)=>({
+      bf:{x:pt[0], y:pt[1], kind:"butterfly", gap:18},
+      pref:prefs[i] || {side:0, dy:-38},
+      line:butterflyLines[i]
+    })),
+    ...chosenFlowers.map((fl,i)=>({
+      bf:{x:fl.hd.x, y:fl.hd.y, kind:"flower", gap:Math.max(16, fl.hd.r * 0.55)},
+      pref:{side:fl.side, dy:-32},
+      line:shuffledExtra[i]
+    }))
+  ];
+  const items = pairs.map(p=>({bf:p.bf, pref:p.pref, line:p.line, w:p.line.length*11+44, bx:0, by:0, outer:null, inner:null, tail:null}));
+  function rectsOverlap(a,b,pad){
+    return !(a.x2+pad < b.x1 || a.x1-pad > b.x2 || a.y2+pad < b.y1 || a.y1-pad > b.y2);
+  }
+  layoutBubbleItems = function(){
+    const vis = sceneVis;
+    const wide = vis.w >= 620;
+    const bs = wide ? 0.5 : Math.min(0.46, Math.max(0.32, (vis.w - 28) / 360));
+    const hh = 17 * bs;
+    const pad = wide ? 10 : 7;
+    const placed = [];
+    if(sceneHeroQuote){
+      placed.push({
+        x1:sceneHeroQuote.x - sceneHeroQuote.hw - 8,
+        y1:sceneHeroQuote.y - sceneHeroQuote.hh - 8,
+        x2:sceneHeroQuote.x + sceneHeroQuote.hw + 8,
+        y2:sceneHeroQuote.y + sceneHeroQuote.hh + 8
+      });
+    }
+    if(sceneBeeSay){
+      placed.push({
+        x1:sceneBeeSay.x - sceneBeeSay.hw - 8,
+        y1:sceneBeeSay.y - sceneBeeSay.hh - 8,
+        x2:sceneBeeSay.x + sceneBeeSay.hw + 8,
+        y2:sceneBeeSay.y + sceneBeeSay.hh + 8
+      });
+    }
+    /* keep messages clear of the main bee silhouette */
+    placed.push({x1:HERO_BEE.x - 42, y1:HERO_BEE.y - 34, x2:HERO_BEE.x + 42, y2:HERO_BEE.y + 34});
+    const ordered = [...items].sort((a,b)=>(a.bf.y - b.bf.y) || (a.bf.x - b.bf.x));
+    ordered.forEach(it=>{
+      const hw = (it.w * bs) / 2;
+      const minX = vis.x + hw + 10, maxX = vis.x + vis.w - hw - 10;
+      const minY = vis.y + hh + 12, maxY = vis.y + vis.h - hh - 12;
+      const cx0 = it.bf.x + (it.pref.side * (hw + (wide ? 32 : 16)));
+      const cy0 = it.bf.y + it.pref.dy;
+      const cands = [
+        [cx0, cy0],
+        [it.bf.x - hw - 28, it.bf.y - 16],
+        [it.bf.x + hw + 28, it.bf.y - 16],
+        [it.bf.x, it.bf.y - hh - 34],
+        [it.bf.x, it.bf.y + hh + 34],
+        [it.bf.x - hw - 28, it.bf.y + 18],
+        [it.bf.x + hw + 28, it.bf.y + 18]
+      ];
+      /* expand outward vertically if all immediate spots overlap */
+      for(let step=1; step<=8; step++){
+        const dy = step * (hh * 2 + pad + 8);
+        cands.push([cx0, cy0 - dy], [cx0, cy0 + dy], [it.bf.x, it.bf.y - dy], [it.bf.x, it.bf.y + dy]);
+      }
+      let best = null;
+      for(const [tx,ty] of cands){
+        const bx = clampVal(tx, minX, maxX);
+        const by = clampVal(ty, minY, maxY);
+        const rect = {x1:bx - hw, y1:by - hh, x2:bx + hw, y2:by + hh};
+        const hit = placed.some(q=>rectsOverlap(rect, q, pad));
+        if(!hit){ best = {bx, by, rect}; break; }
+      }
+      if(!best){
+        const bx = clampVal(cx0, minX, maxX);
+        const by = clampVal(cy0, minY, maxY);
+        best = {bx, by, rect:{x1:bx - hw, y1:by - hh, x2:bx + hw, y2:by + hh}};
+      }
+      placed.push(best.rect);
+      it.bx = best.bx; it.by = best.by;
+      if(it.outer) it.outer.setAttribute("transform", "translate("+best.bx.toFixed(0)+" "+best.by.toFixed(0)+") scale("+bs.toFixed(2)+")");
+      if(it.tail){
+        const t = curvedTail(it.w, 34, it.bf.x, it.bf.y, best.bx, best.by, bs, it.bf.gap || 18);
+        it.tail.setAttribute("d", t.d);
+        if(it.inner) it.inner.style.transformOrigin = t.origin;
+      }
+    });
+  };
+  items.forEach(it=>{
+    const outer = document.createElementNS(NS,"g");
+    outer.setAttribute("aria-hidden","true");
+    const inner = document.createElementNS(NS,"g");
+    inner.setAttribute("class","quote-inner");
+    const tail = document.createElementNS(NS,"path");
+    tail.setAttribute("d", "M 0 0 Z");
+    tail.setAttribute("fill","#FFFDFB");
+    tail.setAttribute("stroke","#A86B87");
+    tail.setAttribute("stroke-width","2");
+    tail.setAttribute("stroke-linejoin","round");
+    const rect = document.createElementNS(NS,"rect");
+    rect.setAttribute("x",(-it.w/2).toFixed(0)); rect.setAttribute("y","-17");
+    rect.setAttribute("width",it.w.toFixed(0)); rect.setAttribute("height","34"); rect.setAttribute("rx","17");
+    rect.setAttribute("fill","#FFFDFB"); rect.setAttribute("opacity",".97");
+    rect.setAttribute("stroke","#A86B87"); rect.setAttribute("stroke-width","2");
+    const text = document.createElementNS(NS,"text");
+    text.setAttribute("text-anchor","middle");
+    text.setAttribute("dy","0.35em");
+    text.setAttribute("font-family","Caveat, cursive");
+    text.setAttribute("font-size","22");
+    text.setAttribute("font-weight","700");
+    text.setAttribute("fill","#5C374C");
+    text.textContent = it.line;
+    inner.appendChild(tail); inner.appendChild(rect); inner.appendChild(text);
+    outer.appendChild(inner);
+    layer.appendChild(outer);
+    it.outer = outer; it.inner = inner; it.tail = tail;
+    try{
+      const tb = text.getBBox();
+      const w2 = tb.width + 38;
+      if(w2 < it.w){ /* shrink-only: measured narrower than reserved */
+        rect.setAttribute("x", (-w2/2).toFixed(0));
+        rect.setAttribute("width", w2.toFixed(0));
+        it.w = w2;
+      }
+    }catch(err){ /* reserved width stands */ }
+    flowerQuotes.push(inner);
+  });
+  layoutBubbleItems();
+  /* random speaking order each load while each message stays anchored to its butterfly or flower */
+  const popOrder = shuffle(flowerQuotes);
+  if(!popOrder.length) return;
+  let qi = 0, popTimer = null;
+  const tickPop = ()=>{
+    if(introDone) return;
+    if(qi < popOrder.length){ popOrder[qi].classList.add("show"); qi++; }
+    if(qi >= popOrder.length && popTimer) clearInterval(popTimer);
+  };
+  if(reduced){ popOrder.forEach(el=>el.classList.add("show")); }
+  else {
+    setTimeout(()=>{ tickPop(); popTimer = setInterval(tickPop, 2400); }, 2400);
+  }
+})();
+
+/* timeline: messages 2-14s (every 2s, staying) · hero sunflower + main message 16s · bee roaming flight 17.5s · lands back-first, turns ~22.9s */
+const heroBee = $("#heroBee"), heroFly = $("#heroFly");
+const gazeTimers = [];
+let heroLanded = false;
+let beeFacing = false;
+/* she lands with her back to us, sits a moment, then turns around (scaleX flip) and only then shows the pet message */
+function turnToFront(){
+  if(beeFacing) return;
+  const flip = $("#heroFlip"), front = $("#beeFront"), back = $("#beeBack");
+  const swap = ()=>{ front.setAttribute("opacity","1"); back.setAttribute("opacity","0"); beeFacing = true; };
+  if(hasGsap && !reduced){
+    gsap.timeline({onComplete:()=>{ swap(); startIdle(); }})
+      .to(flip,{scaleX:0,duration:.38,ease:"power2.in"})
+      .add(()=>swap())
+      .to(flip,{scaleX:1,duration:.55,ease:"elastic.out(1,0.5)"});
+  }else{
+    const a = flip.animate([
+      {transform:"scaleX(1)"},{transform:"scaleX(0)",offset:.5},{transform:"scaleX(1)"}
+    ],{duration:800,easing:"ease-in-out"});
+    setTimeout(()=>{ swap(); startIdle(); },400);
+    a.onfinish = ()=>{ flip.style.transform = ""; };
+  }
+}
+function showMagic(){
+  /* the hero sunflower springs up at centre stage, and its message appears below it */
+  $("#sceneCaption").classList.remove("show");
+  const hq = $("#heroQuote");
+  if(hq) setTimeout(()=>hq.classList.add("show"), 700);
+  if(heroSunflowerInner){
+    if(hasGsap && !reduced){
+      gsap.fromTo(heroSunflowerInner,
+        {scale:0.25,rotation:-7,opacity:0,transformOrigin:"50% 100%"},
+        {scale:1,rotation:0,opacity:1,duration:2.4,ease:"elastic.out(1,0.5)",delay:0.2});
+    }else{
+      heroSunflowerInner.style.opacity = "1";
+    }
+  }
+  if(hasGsap && !reduced){
+    /* sparkle burst as she opens */
+    for(let i=0;i<16;i++){
+      const s=document.createElement("span");
+      s.className="burst-spark";
+      const bsz=12+Math.random()*15; s.style.width=bsz+"px"; s.style.height=bsz+"px";
+      s.style.left="50%"; s.style.top="46%";
+      document.body.appendChild(s);
+      const ang=(i/16)*Math.PI*2, dist=90+Math.random()*150;
+      gsap.fromTo(s,{scale:0,opacity:1},{
+        x:Math.cos(ang)*dist,y:Math.sin(ang)*dist-50,scale:1,rotation:Math.random()*220-110,
+        opacity:0,duration:1.5+Math.random(),ease:"power2.out",onComplete:()=>s.remove()
+      });
+    }
+  }
+}
+function landHero(instant){
+  if(heroLanded) return; heroLanded = true;
+  miniBees.forEach(b=>{ b.el.style.opacity=".55"; }); /* swarm stays alive in the field, softly behind the hero */
+  if(instant || reduced){
+    heroBee.style.opacity="1";
+    heroBee.classList.add("sitting");
+    $("#beeFront").setAttribute("opacity","1");
+    $("#beeBack").setAttribute("opacity","0");
+    beeFacing = true;
+    startIdle();
+    return;
+  }
+  /* roaming entrance (4s): flies in from the upper-right corner, loops around the whole scene
+     still facing AWAY (back view), sprinkling little sparkles from her back (each lives 1s),
+     then lands back-first on the hero sunflower and only then turns around */
+  heroBee.style.opacity="1";
+  const sprinkleTimer = setInterval(()=>{
+    const r = heroBee.getBoundingClientRect();
+    if(!r.width) return;
+    const s = document.createElement("span");
+    s.className = "trail-spark";
+    const sz = 9+Math.random()*12; s.style.width = sz+"px"; s.style.height = sz+"px";
+    s.style.left = (r.left + r.width*0.32 + (Math.random()*24-12))+"px";
+    s.style.top = (r.top + r.height*0.62 + (Math.random()*18-9))+"px";
+    document.body.appendChild(s);
+    s.animate([{opacity:1,transform:"scale(.6)"},{opacity:0,transform:"scale(1.3) translateY(-16px)"}],{duration:1000,easing:"ease-out",fill:"forwards"}).onfinish=()=>s.remove();
+  },90);
+  heroFly.animate([
+    {transform:"translate(980px,-430px) rotate(14deg) scale(.7)",opacity:0},
+    {transform:"translate(560px,-300px) rotate(-10deg) scale(.88)",opacity:1,offset:.16},
+    {transform:"translate(120px,-230px) rotate(-22deg) scale(1)",offset:.34},
+    {transform:"translate(-430px,-120px) rotate(-14deg) scale(1.02)",offset:.52},
+    {transform:"translate(-480px,130px) rotate(10deg) scale(1)",offset:.68},
+    {transform:"translate(-90px,190px) rotate(18deg) scale(1.02)",offset:.82},
+    {transform:"translate(140px,60px) rotate(6deg) scale(1.01)",offset:.92},
+    {transform:"translate(0,0) rotate(-2deg) scale(1)"}
+  ],{duration:4000,easing:"cubic-bezier(.35,.7,.3,1)",fill:"forwards"}).onfinish = ()=>{
+    clearInterval(sprinkleTimer);
+    heroBee.classList.add("sitting");
+    if(hasGsap && !reduced){
+      /* squash on touchdown, then springy settle (follow-through) */
+      gsap.timeline()
+        .to("#heroBee .bee-inner",{scaleY:0.76,scaleX:1.14,duration:0.12,ease:"power2.out"})
+        .to("#heroBee .bee-inner",{scaleY:1.06,scaleX:0.96,duration:0.22,ease:"power2.out"})
+        .to("#heroBee .bee-inner",{scaleY:1,scaleX:1,duration:0.7,ease:"elastic.out(1,0.4)"});
+    }
+    /* back to the viewer for a beat, then she turns around and the pet message appears */
+    setTimeout(turnToFront, 1400);
+  };
+}
+
+/* idle life: look around, look at YOU (sigh + smile), blink */
+const pupils = $("#heroEyes"), mouth = $("#heroMouth");
+function setMouth(d){ mouth.setAttribute("d",d); }
+const mouths = {
+  smile:"M100 92 Q110 102 120 92",
+  pucker:"M105 94 Q110 88 115 94 Q110 100 105 94 Z",
+  sigh:"M104 95 Q110 100 116 95",
+  neutral:"M103 95 Q110 98 117 95"
+};
+function lookAt(dx,dy,mood){
+  pupils.style.transform = `translate(${dx}px,${dy}px)`;
+  setMouth(mouths[mood]||mouths.smile);
+}
+function sighHearts(){
+  for(let i=0;i<3;i++){
+    const s = document.createElement("span");
+    s.className="sigh-heart"; s.textContent="♡";
+    const r = heroBee.getBoundingClientRect();
+    s.style.left = (r.left + r.width*(0.4+i*0.18))+"px";
+    s.style.top = (r.top + r.height*0.08)+"px";
+    document.body.appendChild(s);
+    if(hasGsap && !reduced){
+      gsap.fromTo(s,{y:0,x:0,scale:0.55,opacity:0,rotation:0},{
+        y:-46-i*14,x:(i-1)*20,scale:1.2,rotation:(i-1)*18,opacity:0,
+        duration:1.5+i*0.22,delay:i*0.18,ease:"sine.out",
+        keyframes:[{opacity:1,duration:0.3}],onComplete:()=>s.remove()
+      });
+    }else{
+      s.animate([
+        {transform:"translateY(0) scale(.6)",opacity:0},
+        {opacity:1,offset:.3},
+        {transform:`translateY(${-46-i*14}px) translateX(${(i-1)*16}px) scale(1.15) rotate(${(i-1)*14}deg)`,opacity:0}
+      ],{duration:1500+i*220,easing:"ease-out",delay:i*180,fill:"forwards"}).onfinish=()=>s.remove();
+    }
+  }
+}
+function startIdle(){
+  if(kissStarted) return;
+  const bsNote = $("#beeSayInner"); if(bsNote) bsNote.classList.add("show");
+  const cycle = ()=>{
+    if(kissStarted || introDone) return;
+    const roll = Math.random();
+    if(roll < 0.42){           /* looks straight at you → sigh + smile */
+      lookAt(0,1,"sigh");
+      gazeTimers.push(setTimeout(()=>{ if(!kissStarted){ setMouth(mouths.smile); sighHearts(); } },380));
+    } else if(roll < 0.68){ lookAt(-5,-1,"neutral"); }   /* glances left */
+    else if(roll < 0.88){ lookAt(5,-1,"neutral"); }      /* glances right */
+    else { lookAt(0,-3,"neutral"); }                     /* looks up at a butterfly */
+    gazeTimers.push(setTimeout(cycle, 2400+Math.random()*2200));
+  };
+  gazeTimers.push(setTimeout(cycle,700));
+  const blink = ()=>{
+    if(kissStarted || introDone) return;
+    pupils.style.transformOrigin = "50% 50%";
+    pupils.animate([{transform:pupils.style.transform+" scaleY(1)"},{transform:pupils.style.transform+" scaleY(.12)"},{transform:pupils.style.transform+" scaleY(1)"}],{duration:180});
+    gazeTimers.push(setTimeout(blink, 3200+Math.random()*2600));
+  };
+  gazeTimers.push(setTimeout(blink,1800));
+  /* pupils gently follow the pointer while she watches */
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches && !reduced){
+    addEventListener("pointermove",e=>{
+      if(kissStarted || introDone || !heroLanded) return;
+      const r = heroBee.getBoundingClientRect(), cx = r.left+r.width/2, cy = r.top+r.height/2;
+      const dx = Math.max(-1,Math.min(1,(e.clientX-cx)/260))*5;
+      const dy = Math.max(-1,Math.min(1,(e.clientY-cy)/260))*4;
+      pupils.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`;
+      /* follow-through: the whole bee leans a beat behind the eyes */
+      if(hasGsap && !reduced){
+        if(!startIdle._lean) startIdle._lean = {
+          r:gsap.quickTo("#heroBee .bee-inner","rotation",{duration:0.7,ease:"power3.out"}),
+          x:gsap.quickTo("#heroBee .bee-inner","x",{duration:0.9,ease:"power3.out"})
+        };
+        startIdle._lean.r(gsap.utils.clamp(-7,7,dx*1.1));
+        startIdle._lean.x(gsap.utils.clamp(-9,9,dx*1.5));
+      }
+    },{passive:true});
+  }
+}
+
+/* ---------- pet → kiss the screen → loop-the-loop → seamless trip to the gate ---------- */
+function petBee(){
+  if(kissStarted || !heroLanded || !beeFacing) return;
+  kissStarted = true;
+  gazeTimers.forEach(clearTimeout); gazeTimers.length = 0;
+  const bsNote2 = $("#beeSayInner"); if(bsNote2){ bsNote2.classList.remove("show"); bsNote2.style.pointerEvents="none"; }
+  heroBee.style.pointerEvents="none";
+  if(hasGsap && !reduced){
+    /* anticipation: a tiny crouch before the lean-in sells the kiss */
+    gsap.timeline()
+      .to("#heroBee .bee-inner",{scaleY:0.82,scaleX:1.12,duration:0.16,ease:"power2.out"})
+      .to("#heroBee .bee-inner",{scaleY:1.08,scaleX:0.95,duration:0.2,ease:"power2.out"});
+  }
+  pupils.style.transform = "translate(0,0)";
+  setMouth(mouths.pucker);
+  /* lean in and kiss the glass */
+  const kissAnim = heroFly.animate([
+    {transform:"translate(0,0) rotate(-4deg) scale(1)"},
+    {transform:"translate(0,16px) rotate(2deg) scale(1.9)"},
+    {transform:"translate(0,30px) rotate(0deg) scale(3.6)"},
+    {transform:"translate(0,30px) rotate(0deg) scale(3.85)"}
+  ],{duration:950,easing:"cubic-bezier(.25,.8,.3,1)",fill:"forwards"});
+  kissAnim.onfinish = ()=>{
+    const lip = $("#lipPrint");
+    lip.classList.remove("show"); void lip.getBoundingClientRect(); lip.classList.add("show");
+    if(hasGsap && !reduced){
+      /* elastic stamp + tiny screen-shake on impact */
+      gsap.fromTo(lip,{scale:0.3,rotation:-16},{scale:1,rotation:-8,duration:0.55,ease:"elastic.out(1,0.45)"});
+      gsap.fromTo("#intro",{x:-4},{x:0,duration:0.4,ease:"elastic.out(1,0.3)"});
+    }
+    setMouth(mouths.smile); sighHearts();
+    /* praise text for exactly 2 seconds after the kiss */
+    const gg = $("#goodGirl");
+    gg.classList.remove("show"); void gg.getBoundingClientRect(); gg.classList.add("show");
+    clearTimeout(gg._t); gg._t = setTimeout(()=>gg.classList.remove("show"), 2000);
+    /* joyful loop-the-loop with a sparkle trail */
+    const trail = setInterval(()=>{
+      const r = heroBee.getBoundingClientRect();
+      if(!r.width) return;
+      const s = document.createElement("span");
+      s.className="trail-spark";
+      const sz=10+Math.random()*13; s.style.width=sz+"px"; s.style.height=sz+"px";
+      s.style.left=(r.left+r.width/2+(Math.random()*30-15))+"px";
+      s.style.top=(r.top+r.height/2+(Math.random()*24-12))+"px";
+      document.body.appendChild(s);
+      s.animate([{opacity:1,transform:"scale(.6)"},{opacity:0,transform:"scale(1.3) translateY(-16px)"}],{duration:900,easing:"ease-out",fill:"forwards"}).onfinish=()=>s.remove();
+    },70);
+    const loopAnim = heroFly.animate([
+      {transform:"translate(0,30px) rotate(0deg) scale(3.8)"},
+      {transform:"translate(150px,-180px) rotate(70deg) scale(2.1)"},
+      {transform:"translate(330px,-240px) rotate(180deg) scale(1.35)"},
+      {transform:"translate(420px,-60px) rotate(285deg) scale(1.15)"},
+      {transform:"translate(240px,80px) rotate(355deg) scale(1.02)"},
+      {transform:"translate(0,0) rotate(360deg) scale(1)"}
+    ],{duration:1750,easing:"cubic-bezier(.3,.7,.3,1)",fill:"forwards"});
+    loopAnim.onfinish = ()=>{ clearInterval(trail); toGate(); };
+  };
+}
+const beeSayEl = $("#beeSay");
+if(beeSayEl){ beeSayEl.addEventListener("click",petBee); beeSayEl.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); petBee(); } }); }
+heroBee.addEventListener("click",petBee);
+heroBee.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); petBee(); }});
+
+function toGate(){
+  if(introDone) return;
+  $("#petalWipe").classList.add("go");
+  intro.classList.add("gone");
+  setTimeout(()=>{
+    introDone = true;
+    cancelAnimationFrame(petalRaf);
+    intro.style.display = "none";
+    openScrapbook();
+  }, 700);
+}
+
+/* ---------- Warm Parchment Scrapbook: 6 Soft Questions -> Paper Plane -> Sealed Letter ("Bee") ---------- */
+const scrapbookEl = $("#scrapbook");
+const qStage = $("#qStage"), qCard = $("#qCard"), qProgress = $("#qProgress"), qText = $("#qText"), qOptions = $("#qOptions");
+const reactionOverlay = $("#reactionOverlay"), reactionEmoji = $("#reactionEmoji"), reactionMsg = $("#reactionMsg");
+const letterStage = $("#letterStage"), envelopeWrap = $("#envelopeWrap"), envHint = $("#envHint");
+const letterPwWrap = $("#letterPwWrap"), letterPwForm = $("#letterPwForm"), letterPwInput = $("#letterPwInput"), letterPwHint = $("#letterPwHint");
+const letterPaper = $("#letterPaper"), letterBarFill = $("#letterBarFill");
+const paperPlane = $("#paperPlane");
+
+let scrapbookInit = false;
+let qIdx = 0;
+let qBusy = false;
+let qTries = {};
+let runawayCleanup = null;
+
+function spawnAmbientMotes(){
+  const box = $("#ambientMotes");
+  if(!box || box.childElementCount) return;
+  for(let i=0;i<18;i++){
+    const m = document.createElement("i");
+    const sz = 6 + Math.random()*16;
+    m.style.width = sz + "px"; m.style.height = sz + "px";
+    m.style.left = (Math.random()*100) + "%";
+    m.style.bottom = (-10 - Math.random()*30) + "%";
+    m.style.animationDuration = (11 + Math.random()*12) + "s";
+    m.style.animationDelay = (-Math.random()*18) + "s";
+    box.appendChild(m);
+  }
+}
+
+function burstFloatingEmojis(list, count){
+  const n = count || 18;
+  for(let i=0;i<n;i++){
+    const el = document.createElement("span");
+    el.className = "float-emoji";
+    el.textContent = list[i % list.length];
+    el.style.left = (8 + Math.random()*84) + "vw";
+    el.style.top = (42 + Math.random()*42) + "vh";
+    el.style.fontSize = (1.5 + Math.random()*1.5) + "rem";
+    el.style.animationDelay = (Math.random()*0.45) + "s";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 3000);
+  }
+}
+
+function showReaction(emoji, msg, emojisForBurst, duration, done){
+  qBusy = true;
+  reactionEmoji.textContent = emoji;
+  reactionMsg.textContent = msg || "";
+  reactionMsg.style.display = msg ? "block" : "none";
+  reactionOverlay.classList.add("show");
+  if(emojisForBurst && !reduced) burstFloatingEmojis(emojisForBurst, 18);
+  setTimeout(()=>{
+    reactionOverlay.classList.remove("show");
+    qBusy = false;
+    if(done) done();
+  }, reduced ? 400 : (duration || 3000));
+}
+
+function clearNearPopups(){
+  qCard.querySelectorAll(".near-popup").forEach(el=>el.remove());
+}
+
+function showNearPopup(btn, msg, actions){
+  clearNearPopups();
+  const pop = document.createElement("div");
+  pop.className = "near-popup";
+  const text = document.createElement("div");
+  text.textContent = msg;
+  pop.appendChild(text);
+  if(actions && actions.length){
+    const row = document.createElement("div");
+    row.className = "np-actions";
+    actions.forEach(a=>{
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "np-btn" + (a.primary ? " yes" : "");
+      b.textContent = a.label;
+      b.addEventListener("click", e=>{
+        e.stopPropagation();
+        pop.classList.remove("show");
+        setTimeout(()=>pop.remove(), 220);
+        a.onClick();
+      });
+      row.appendChild(b);
+    });
+    pop.appendChild(row);
+  }
+  qOptions.appendChild(pop);
+  const optRect = qOptions.getBoundingClientRect();
+  const btnRect = btn.getBoundingClientRect();
+  const leftPx = (btnRect.left - optRect.left) + btnRect.width / 2;
+  pop.style.left = clampVal(leftPx, 95, Math.max(95, optRect.width - 95)) + "px";
+  requestAnimationFrame(()=>pop.classList.add("show"));
+}
+
+function advanceQuestion(){
+  if(runawayCleanup){ runawayCleanup(); runawayCleanup = null; }
+  clearNearPopups();
+  qCard.classList.add("swap-out");
+  setTimeout(()=>{
+    qIdx++;
+    renderQuestion(qIdx);
+    qCard.classList.remove("swap-out");
+    qCard.classList.add("swap-in");
+    requestAnimationFrame(()=>requestAnimationFrame(()=>qCard.classList.remove("swap-in")));
+  }, reduced ? 80 : 340);
+}
+
+function attachRunaway(btn){
+  let active = false;
+  let respawning = false;
+  let curX = 0, curY = 0;
+  let lastFlee = 0;
+  let dodgeCount = 0;
+  let spacer = null;
+  const WALL_PAD = 20;
+  const TOUCH_PAD = 14; /* triggers only when cursor is just about to touch the button edge */
+
+  function pulseSure(){
+    const sureBtn = qOptions.querySelector(".q-btn.primary");
+    if(!sureBtn) return;
+    sureBtn.classList.remove("sure-pulse");
+    void sureBtn.offsetWidth;
+    sureBtn.classList.add("sure-pulse");
+  }
+
+  function removeSpacer(){
+    if(spacer && spacer.parentNode) spacer.parentNode.removeChild(spacer);
+    spacer = null;
+  }
+
+  function respawn(){
+    if(respawning) return;
+    respawning = true;
+    btn.classList.add("respawning");
+    setTimeout(()=>{
+      removeSpacer();
+      btn.style.position = "";
+      btn.style.left = "";
+      btn.style.top = "";
+      btn.style.margin = "";
+      btn.classList.remove("respawning");
+      active = false;
+      respawning = false;
+    }, 240);
+  }
+
+  function fleeFrom(px, py){
+    if(respawning || qBusy) return;
+    const r = btn.getBoundingClientRect();
+    /* Distance from cursor to the nearest edge of the button (0 when touching/inside) */
+    const edgeDx = px < r.left ? r.left - px : (px > r.right ? px - r.right : 0);
+    const edgeDy = py < r.top ? r.top - py : (py > r.bottom ? py - r.bottom : 0);
+    const edgeDist = Math.hypot(edgeDx, edgeDy);
+    if(edgeDist > TOUCH_PAD) return;
+    const now = performance.now();
+    if(now - lastFlee < 180) return;
+    lastFlee = now;
+    dodgeCount++;
+    if(dodgeCount === 2 || dodgeCount === 5) pulseSure();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    const dx = cx - px;
+    const dy = cy - py;
+    const dist = Math.hypot(dx, dy);
+    if(!active){
+      active = true;
+      curX = r.left;
+      curY = r.top;
+      /* Insert an invisible spacer with the exact size of "never" so "sure" never shifts */
+      spacer = document.createElement("span");
+      spacer.setAttribute("aria-hidden", "true");
+      spacer.style.display = "inline-block";
+      spacer.style.width = r.width.toFixed(1) + "px";
+      spacer.style.height = r.height.toFixed(1) + "px";
+      spacer.style.flex = "none";
+      spacer.style.pointerEvents = "none";
+      btn.parentNode.insertBefore(spacer, btn);
+      btn.style.position = "fixed";
+      btn.style.left = curX + "px";
+      btn.style.top = curY + "px";
+      btn.style.margin = "0";
+    }
+    const nx = dist > 0.5 ? dx / dist : (Math.random() < 0.5 ? 1 : -1);
+    const ny = dist > 0.5 ? dy / dist : (Math.random() < 0.5 ? 1 : -1);
+    const step = 42 + Math.random() * 18;
+    const nextX = curX + nx * step;
+    const nextY = curY + ny * step;
+    const maxX = innerWidth - r.width - WALL_PAD;
+    const maxY = innerHeight - r.height - WALL_PAD;
+    /* Viewport edges act as walls: touching any wall respawns the button at its original spot */
+    if(nextX <= WALL_PAD || nextX >= maxX || nextY <= WALL_PAD || nextY >= maxY){
+      respawn();
+      return;
+    }
+    curX = nextX;
+    curY = nextY;
+    btn.style.transition = "left .65s cubic-bezier(.22,1,.36,1), top .65s cubic-bezier(.22,1,.36,1), opacity .25s ease, transform .25s ease";
+    btn.style.left = curX.toFixed(0) + "px";
+    btn.style.top = curY.toFixed(0) + "px";
+  }
+
+  function onMove(e){ fleeFrom(e.clientX, e.clientY); }
+  function onDown(e){
+    e.preventDefault();
+    e.stopPropagation();
+    const pt = e.touches ? e.touches[0] : e;
+    fleeFrom(pt.clientX, pt.clientY);
+    if(!respawning){ respawn(); }
+  }
+  addEventListener("pointermove", onMove, {passive:true});
+  btn.addEventListener("pointerdown", onDown);
+  btn.addEventListener("click", e=>{ e.preventDefault(); e.stopPropagation(); respawn(); });
+  runawayCleanup = ()=>{
+    removeSpacer();
+    removeEventListener("pointermove", onMove);
+    btn.removeEventListener("pointerdown", onDown);
+  };
+}
+
+const QUESTIONS = [
+  {
+    text: "Do you like the nickname given by me?",
+    options: [
+      {label:"love it", primary:true, onClick(){
+        clearNearPopups();
+        showReaction("🥰", "love it toooo!", ["🥰","💕","✨","🐝"], 3000, advanceQuestion);
+      }},
+      {label:"not that bad", primary:false, onClick(btn){
+        const c = (qTries.q0 = (qTries.q0 || 0) + 1);
+        if(c === 1){
+          showNearPopup(btn, "I guess you clicked by mistake 👀");
+        } else {
+          if(!reduced) burstFloatingEmojis(["😢","💔"], 10);
+          showNearPopup(btn, "😢 really?", [
+            {label:"yes", primary:false, onClick(){
+              showReaction("😔", "aww okay…", ["😢","😔","💔"], 3000, advanceQuestion);
+            }},
+            {label:"love it!", primary:true, onClick(){
+              showReaction("🥰", "yay!! knew it!", ["🥰","💕","✨","🐝"], 3000, advanceQuestion);
+            }}
+          ]);
+        }
+      }}
+    ]
+  },
+  {
+    text: "Did I make at least a few of your bad days lighter this year?",
+    options: [
+      {label:"yes", primary:true, onClick(){
+        showReaction("😊", "", ["😊","💛","✨"], 3000, advanceQuestion);
+      }},
+      {label:"no", primary:false, onClick(){
+        showReaction("😔", "I will try again from tomorrow", ["😔","💙","🌧️"], 3000, advanceQuestion);
+      }}
+    ]
+  },
+  {
+    text: "Do you secretly enjoy our random little conversations?",
+    options: [
+      {label:"may be yeaa", primary:true, onClick(){
+        showReaction("😉", "me too", ["😉","✨","💫","😊"], 3000, advanceQuestion);
+      }},
+      {label:"not at all", primary:false, onClick(){
+        showReaction("😭", "okayyy", ["😭","💧","🥺"], 3000, advanceQuestion);
+      }}
+    ]
+  },
+  {
+    text: "Would you say I’ve been a good listener when you needed one?",
+    options: [
+      {label:"thanks for being there", primary:true, onClick(){
+        showReaction("🥰", "I'll always be there for you", ["🥰","❤️","💗","💕"], 3000, advanceQuestion);
+      }},
+      {label:"no", primary:false, onClick(btn){
+        const c = (qTries.q3 = (qTries.q3 || 0) + 1);
+        if(c === 1){
+          showNearPopup(btn, "wanna change answer?");
+        } else {
+          showReaction("😔", "my apologies", ["😔","🥺","💙"], 3000, advanceQuestion);
+        }
+      }}
+    ]
+  },
+  {
+    text: "Do you feel safe being your real, unfiltered self with me?",
+    options: [
+      {label:"yess", primary:true, onClick(){
+        showReaction("😊", "glad to hear that", ["😊","🌻","✨"], 3000, advanceQuestion);
+      }},
+      {label:"sometimes", primary:false, onClick(){
+        showReaction("😊", "", ["😊","🌸","💛"], 3000, advanceQuestion);
+      }}
+    ]
+  },
+  {
+    text: "Can I be your fav notification?",
+    options: [
+      {label:"sure", primary:true, onClick(){
+        if(runawayCleanup){ runawayCleanup(); runawayCleanup = null; }
+        showReaction("🥹", "Awwww, I have something for you", ["🥹","💕","✨","🐝"], 3000, deliverLetterByPlane);
+      }},
+      {label:"never", primary:false, runaway:true}
+    ]
+  }
+];
+
+function renderQuestion(idx){
+  if(idx >= QUESTIONS.length){ deliverLetterByPlane(); return; }
+  const q = QUESTIONS[idx];
+  qProgress.innerHTML = QUESTIONS.map((_,i)=>`<span class="q-dot${i<idx?" done":(i===idx?" active":"")}"></span>`).join("") + `<span class="q-count">${idx+1} / ${QUESTIONS.length}</span>`;
+  qText.textContent = q.text;
+  qOptions.innerHTML = "";
+  q.options.forEach(opt=>{
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "q-btn " + (opt.primary ? "primary" : "alt") + (opt.runaway ? " runaway" : "");
+    btn.textContent = opt.label;
+    if(opt.runaway){
+      qOptions.appendChild(btn);
+      attachRunaway(btn);
+    } else {
+      btn.addEventListener("click", ()=>{ if(!qBusy) opt.onClick(btn); });
+      qOptions.appendChild(btn);
+    }
+  });
+}
+
+function deliverLetterByPlane(){
+  if(runawayCleanup){ runawayCleanup(); runawayCleanup = null; }
+  qStage.classList.add("hidden");
+  if(reduced){
+    letterStage.classList.add("show");
+    return;
+  }
+  const sparkTimer = setInterval(()=>{
+    const r = paperPlane.getBoundingClientRect();
+    if(!r.width) return;
+    const s = document.createElement("span");
+    s.className = "trail-spark";
+    const sz = 10 + Math.random()*10; s.style.width = sz+"px"; s.style.height = sz+"px";
+    s.style.left = (r.left + r.width*0.4) + "px";
+    s.style.top = (r.top + r.height*0.55) + "px";
+    document.body.appendChild(s);
+    s.animate([{opacity:1,transform:"scale(.6)"},{opacity:0,transform:"scale(1.3) translateY(-14px)"}],{duration:850,easing:"ease-out",fill:"forwards"}).onfinish=()=>s.remove();
+  }, 65);
+  paperPlane.style.opacity = "1";
+  const anim = paperPlane.animate([
+    {transform:"translate(-55vw, 24vh) rotate(-22deg) scale(.6)", opacity:0},
+    {transform:"translate(-24vw, -16vh) rotate(-8deg) scale(1.05)", opacity:1, offset:0.3},
+    {transform:"translate(26vw, -22vh) rotate(24deg) scale(1.12)", opacity:1, offset:0.62},
+    {transform:"translate(14vw, 6vh) rotate(135deg) scale(.95)", opacity:1, offset:0.84},
+    {transform:"translate(-50%, -50%) rotate(0deg) scale(.75)", opacity:0}
+  ], {duration:2100, easing:"cubic-bezier(.32,.68,.28,1)", fill:"forwards"});
+  anim.onfinish = ()=>{
+    clearInterval(sparkTimer);
+    paperPlane.style.opacity = "0";
+    letterStage.classList.add("show");
+  };
+}
+
+function openScrapbook(){
+  scrapbookEl.style.display = "flex";
+  spawnAmbientMotes();
+  if(!scrapbookInit){
+    scrapbookInit = true;
+    qIdx = 0;
+    renderQuestion(0);
+    const showPw = ()=>{
+      if(letterPaper.classList.contains("show")) return;
+      envelopeWrap.classList.add("opening");
+      letterPwWrap.classList.add("show");
+      envHint.style.opacity = "0";
+      setTimeout(()=>letterPwInput.focus({preventScroll:true}), 150);
+    };
+    envelopeWrap.addEventListener("click", showPw);
+    envelopeWrap.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); showPw(); } });
+    letterPwForm.addEventListener("submit", e=>{
+      e.preventDefault();
+      const val = letterPwInput.value.trim().toLowerCase();
+      if(val === "bee"){
+        letterPwWrap.style.display = "none";
+        letterPwHint.textContent = "";
+        envelopeWrap.classList.add("opened");
+        setTimeout(()=>{
+          envelopeWrap.style.opacity = "0.22";
+          envelopeWrap.style.transform = "scale(.88)";
+          envelopeWrap.style.display = "none";
+          envHint.style.display = "none";
+          letterPaper.classList.add("show");
+          const parts = [...letterPaper.querySelectorAll(".letter-p, .letter-sign")];
+          parts.forEach((p,i)=>{
+            setTimeout(()=>{
+              p.classList.add("in");
+              if(letterBarFill) letterBarFill.style.height = Math.round(((i+1)/parts.length)*100) + "%";
+            }, reduced ? 0 : (350 + i * 650));
+          });
+        }, reduced ? 100 : 1050);
+      } else {
+        letterPwWrap.classList.remove("shake");
+        void letterPwWrap.offsetWidth;
+        letterPwWrap.classList.add("shake");
+        letterPwHint.textContent = "hint: the sweetest little nickname 🐝";
+      }
+    });
+  }
+  requestAnimationFrame(()=>requestAnimationFrame(()=>scrapbookEl.classList.add("show")));
+}
+
+if(reduced){
+  showMagic(); landHero(true);
+}else{
+  /* sequence: 11 butterfly/flower messages pop every 2.4s (2.4s-26.4s) → hero sunflower + main message at 30.5s →
+     bee roaming flight at 33s (4s) → lands back-first → turns at ~38.4s saying pet me pleaseeee */
+  setTimeout(showMagic, 30500);
+  setTimeout(()=>landHero(false), 33000);
+}
+</script>
+</body>
+</html>
